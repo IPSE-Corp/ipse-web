@@ -1,0 +1,216 @@
+---
+import { Image } from 'astro:assets';
+import art from '../../assets/slate/crypto-kings-film.jpg';
+import Logo from '../Logo.astro';
+import Guilloche from '../Guilloche.astro';
+
+const steps = [
+  { id: 'rights', name: 'Rights management', title: 'Every right, on record', text: 'Producers, inventors and creators securely enter, track and manage all data related to their intellectual property: an existing movie, patent, game or album, even a project still in its conceptual stage.' },
+  { id: 'attribution', name: 'Attribution', title: 'Who made it, and what they hold', text: 'One movie combines a portfolio of rights: image rights, music rights and more. Standardized IP contracts and revenue and royalty agreements tie each contributor to the right they hold.' },
+  { id: 'valuation', name: 'Diligence and valuation', title: 'Four questions before anything is issued', text: 'Property, quality, status and profitability. IP evaluation, legal review, market review and cash flow projections come first.' },
+  { id: 'structure', name: 'Structure', title: 'The IP itself becomes the security', text: 'Direct IP securitization, with no special-purpose vehicle. The IP owner remains in control and chooses what investors receive: ownership, licensing or assignment shares.' },
+  { id: 'subscription', name: 'Subscription', title: 'Investors subscribe directly', text: 'A new class of securities issued through an Initial Intellectual Property Rights Offering (IIPRO), to accredited investors: institutions, family offices and high-net-worth individuals.' },
+  { id: 'royalties', name: 'Royalties and reporting', title: 'Revenue flows through', text: 'Royalties are collected from collecting societies and market sources, aggregated and verified, then distributed and reported to the holders of the security.' },
+];
+const roles = ['Author', 'Director', 'Cast', 'Composer', 'Producer'];
+const rights = ['Screenplay', 'Image rights', 'Music rights', 'Distribution'];
+const wires: [number, number][] = [[0, 0], [1, 0], [2, 1], [3, 2], [4, 3], [2, 2]];
+/* circuit routing: every wire gets its own vertical lane, so nothing is ambiguous */
+const lanes = [150, 190, 110, 150, 70, 230];
+const wire = (a: number, b: number, k: number) => { const y1 = 40 + a * 80, y2 = 50 + b * 100, m = lanes[k], r = Math.min(14, Math.abs(y2 - y1) / 2), s = Math.sign(y2 - y1) || 1; return `M0 ${y1}H${m - r}Q${m} ${y1} ${m} ${y1 + s * r}V${y2 - s * r}Q${m} ${y2} ${m + r} ${y2}H300`; };
+const sources = ['Box office, theatres', 'TV & streaming licensing', 'Digital sales, downloads', 'Radio airplay', 'International licensing', 'Merchandising & other'];
+---
+<section class="sz" id="securitizor" data-tone="day" data-tone-section data-sz data-chapter="The Securitizor">
+  <div class="grid intro">
+    <h2 class="display t7" data-reveal>Securitizor</h2>
+    <p class="t2 a" data-reveal>Contract-driven securitization of intellectual property. A service provided by IPSE that transforms IP assets into Intellectual Property Securities.</p>
+  </div>
+
+  <div class="track" data-track>
+    <div class="pin">
+      <div class="back" aria-hidden="true"><i class="sun" data-sun></i><div class="giant" data-giant><Logo variant="mark" /></div></div>
+
+      <ol class="index" aria-label="Securitizor steps">
+        {steps.map((s, i) => <li><button type="button" data-idx class={i === 0 ? 'on' : ''}><span class="node"></span>{s.name}</button></li>)}
+      </ol>
+
+      {steps.map((s, i) => (
+        <article class="stepx" data-step={i}>
+          <div class="text" data-text>
+            <h3 class="t4">{s.title}</h3>
+            <p class="muted">{s.text}</p>
+          </div>
+          <div class="glass card" data-card>
+            <header><Logo variant="head" /><b>{s.name}</b><span class="small muted">Interface preview</span></header>
+            {s.id === 'rights' && (
+              <div class="c-rights">
+                <figure><Image src={art} alt="Crypto Kings title art" widths={[480, 700]} sizes="(min-width: 900px) 340px, 90vw" /></figure>
+                <dl class="data">
+                  <div><dt>Title</dt><dd>Crypto Kings</dd></div>
+                  <div><dt>Type</dt><dd>Movie</dd></div>
+                  <div><dt>Stage</dt><dd>Development</dd></div>
+                  <div><dt>Author</dt><dd>Richard Maldonado</dd></div>
+                  <div><dt>Producer</dt><dd>Crypto Kings LLC</dd></div>
+                  <div><dt>IPS type</dt><dd>Ownership</dd></div>
+                </dl>
+                <ul class="files">{['Chain of title', 'Credits', 'Contracts', 'Licenses', 'Documents'].map((x) => <li><span class="node g"></span>{x}</li>)}</ul>
+              </div>
+            )}
+            {s.id === 'attribution' && (
+              <div class="c-attr">
+                <ul class="roles">{roles.map((x) => <li>{x}<span class="node g"></span></li>)}</ul>
+                <svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true">{wires.map(([a, b], k) => <g><path class="w1" d={wire(a, b, k)} /><path class="w2" d={wire(a, b, k)} /></g>)}</svg>
+                <ul class="rts">{rights.map((x) => <li><span class="node s"></span><span>{x}<small>Contract, licence, royalty</small></span></li>)}</ul>
+              </div>
+            )}
+            {s.id === 'valuation' && (
+              <div class="c-val">
+                <ul>{['Property', 'Quality', 'Status', 'Profitability'].map((x) => <li><b>{x}</b><i></i><span class="node g"></span></li>)}</ul>
+                <figure>
+                  <svg viewBox="0 0 520 210" preserveAspectRatio="none" aria-hidden="true">
+                    {[34, 58, 92, 128, 150, 162, 156, 140, 121, 104, 90, 78, 68, 60].map((h, i) => <rect x={i * 37.4 + 4} y={206 - h} width="24" height={h} rx="4" style={`--i:${i}`} />)}
+                  </svg>
+                  <figcaption class="small muted">Cash flow projection, illustrative shape</figcaption>
+                </figure>
+              </div>
+            )}
+            {s.id === 'structure' && (
+              <div class="c-str">
+                {([['ipos', 'IPOS', 'Ownership shares', 'Co-ownership of the IP itself'], ['ipls', 'IPLS', 'Licensing shares', 'A share in the licensing rights'], ['ipas', 'IPAS', 'Assignment shares', 'A share of the royalty stream']] as const).map(([k, a, b, c]) => (
+                  <div class={k}><Guilloche kind={k} /><strong>{a}</strong><b>{b}</b><span class="small muted">{c}</span></div>
+                ))}
+              </div>
+            )}
+            {s.id === 'subscription' && (
+              <div class="c-sub">
+                <ol>{[['Window', 'The offering opens'], ['Order', 'An investor subscribes'], ['Escrow', 'The money is received'], ['Allotment', 'Units are assigned'], ['Register', 'The holder is recorded']].map(([a, b], i) => <li><span class:list={['node', i < 3 ? 'g' : 's']}></span><b>{a}</b><small class="muted">{b}</small></li>)}</ol>
+                <div class="reg" aria-hidden="true"><div class="hr data"><span>Holder</span><span>Instrument</span><span>Units</span></div>{[62, 48, 71, 40].map((w, i) => <div><i style={`width:${w}%`}></i><em>{['IPOS', 'IPLS', 'IPOS', 'IPAS'][i]}</em><i style={`width:${w - 20}%`}></i></div>)}</div>
+              </div>
+            )}
+            {s.id === 'royalties' && (
+              <div class="c-roy">
+                <ul>{sources.map((x) => <li>{x}</li>)}</ul>
+                <svg viewBox="0 0 220 330" preserveAspectRatio="none" aria-hidden="true">{sources.map((_, i) => { const y = 27 + i * 55.2; return <path d={`M0 ${y}C110 ${y} 90 165 220 165`} style={`--i:${i}`} /> })}</svg>
+                <div class="pool"><strong>Royalty cash flows</strong><span class="small">Aggregated and verified</span></div>
+                <div class="rep">{['Distribution to holders', 'Investor dashboard', 'Audited statements'].map((x) => <span><i class="node s"></i>{x}</span>)}</div>
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <div class="grid doors">
+    <div class="door" data-reveal><h3 class="t3">IP owners</h3><p class="t1">Unlock value. Retain control. Get funded.</p><a class="btn" href="/contact/?subject=ip-owner">Bring your IP to the platform</a></div>
+    <div class="door s" data-reveal><h3 class="t3">Investors</h3><p class="t1">A new asset class. Diversified. Transparent.</p><a class="btn" href="/contact/?subject=subscription">Ask about subscriptions</a></div>
+    <p class="more" data-reveal><a class="link" href="/securitizor/">The Securitizor in full</a></p>
+  </div>
+</section>
+
+<style>
+  .sz { position: relative; background: linear-gradient(var(--day), #dfe6ea 40%, var(--day)); color: var(--fg); padding-top: calc(var(--u) * 8); }
+  .intro { row-gap: 24px; padding-bottom: calc(var(--u) * 4); }
+  .back { display: none; }
+  .index { display: none; }
+
+  .stepx { padding: calc(var(--u) * 6) var(--margin); }
+  .text h3 { max-width: 13em; }
+  .text p { margin-top: 18px; max-width: 34rem; }
+  .card { margin-top: 28px; padding: 18px; display: flex; flex-direction: column; background-color: rgb(255 255 255 / 0.6); }
+  .card header { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .card header :global(.logo) { width: 22px; }
+  .card header span { margin-left: auto; }
+
+  .c-rights { display: grid; gap: 18px; }
+  .c-rights figure { border-radius: 14px; overflow: hidden; } .c-rights figure img { width: 100%; }
+  .c-rights dl { font-size: 1.12rem; }
+  .c-rights dl div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .c-rights dt { color: var(--fg-2); } .c-rights dd { font-weight: 620; }
+  .files { display: flex; flex-wrap: wrap; gap: 8px; }
+  .files li { display: flex; gap: 8px; align-items: center; padding: 8px 14px 8px 10px; border-radius: 99px; background: rgb(255 255 255 / 0.7); font-weight: 560; font-size: 0.95rem; }
+
+  .c-attr { display: grid; grid-template-columns: auto minmax(40px, 1fr) auto; height: 380px; }
+  .c-attr ul { height: 100%; display: grid; min-height: 0; } .roles { grid-template-rows: repeat(5, 1fr); } .rts { grid-template-rows: repeat(4, 1fr); }
+  .c-attr li { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+  .roles li { justify-content: flex-end; }
+  .rts small { display: block; color: var(--fg-2); font-weight: 450; font-size: var(--t-00); }
+  .c-attr svg { width: 100%; height: 100%; min-height: 0; }
+  .c-attr path { fill: none; vector-effect: non-scaling-stroke; }
+  .w1 { stroke: var(--gold); stroke-width: 9; } .w2 { stroke: #f3f0e6; stroke-width: 3; }
+
+  .c-val { display: grid; gap: 22px; }
+  .c-val li { display: flex; align-items: center; gap: 14px; padding: 11px 0; }
+  .c-val li b { width: 7.5em; font-weight: 600; } .c-val li i { flex: 1; height: 7px; border-block: 2.5px solid var(--gold); }
+  .c-val svg { width: 100%; height: 190px; } .c-val rect { fill: var(--gold); }
+  .c-val figcaption { margin-top: 8px; }
+
+  .c-str { display: grid; gap: 12px; }
+  .c-str > div { position: relative; overflow: hidden; background: rgb(255 255 255 / 0.66); border-radius: 16px; padding: 20px; display: grid; }
+  .c-str strong { font-size: var(--t-4); font-variation-settings: 'wdth' 116; letter-spacing: -0.04em; line-height: 1.1; }
+  .c-str :global(.guilloche) { position: absolute; width: 190px; right: -56px; top: -56px; color: var(--gold); opacity: 0.85; }
+  .c-str .ipls :global(.guilloche) { color: #6d8fae; } .c-str .ipas :global(.guilloche) { color: var(--steel); }
+
+  .c-sub ol { display: grid; gap: 14px; }
+  .c-sub li { display: grid; grid-template-columns: 16px 6em 1fr; gap: 12px; align-items: center; }
+  .reg { margin-top: 22px; background: rgb(255 255 255 / 0.62); border-radius: 14px; padding: 6px 16px; }
+  .reg > div { display: grid; grid-template-columns: 2fr 1fr 1fr; align-items: center; height: 42px; border-bottom: 1px solid var(--line); }
+  .reg > div:last-child { border: 0; }
+  .reg .hr { color: var(--fg-2); }
+  .reg i { height: 9px; border-radius: 9px; background: rgb(11 23 31 / 0.17); } .reg em { font-style: normal; font-weight: 620; }
+
+  .c-roy { display: grid; gap: 14px; }
+  .c-roy li { height: 46px; margin-bottom: 9.2px; display: flex; align-items: center; padding-inline: 14px; background: rgb(255 255 255 / 0.68); border-radius: 10px; font-weight: 560; font-size: 0.97rem; }
+  .c-roy svg { display: none; }
+  .c-roy path { fill: none; stroke: var(--gold); stroke-width: 6; vector-effect: non-scaling-stroke; stroke-dasharray: 10 7; animation: flow 1.6s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -34; } }
+  .pool { background: var(--ink); color: #fff; border-radius: 16px; padding: 20px; display: grid; gap: 4px; } .pool strong { font-size: var(--t-1); }
+  .rep { display: grid; gap: 10px; } .rep span { display: flex; gap: 10px; align-items: center; font-weight: 560; }
+
+  .doors { padding-block: calc(var(--u) * 8) calc(var(--u) * 12); row-gap: 40px; }
+  .door { border-top: 9px double var(--gold); padding-top: 24px; } .door.s { border-color: var(--steel); }
+  .door p { margin: 8px 0 28px; color: var(--fg-2); }
+
+  @media (min-width: 900px) {
+    .intro .a { grid-column: 7 / -1; }
+    .doors { row-gap: 64px; }
+    .door { grid-column: span 6; }
+  }
+
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .track { height: 525vh; }
+    .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+    .back { display: block; position: absolute; inset: 0; -webkit-mask-image: linear-gradient(90deg, transparent 34%, #000 52%); mask-image: linear-gradient(90deg, transparent 34%, #000 52%); }
+    .giant { position: absolute; top: 50%; left: 0; height: 128vh; aspect-ratio: 3109 / 742; translate: 0 -50%; --logo-s: #8d969d; will-change: transform; }
+    .giant :global(svg) { height: 100%; width: 100%; max-width: none; }
+    .sun { position: absolute; width: 80vh; height: 80vh; border-radius: 50%; right: 6vw; top: -10vh; background: radial-gradient(circle, #fff 0, rgb(255 236 200 / 0.7) 30%, transparent 68%); }
+    .index { position: absolute; left: calc(max(var(--margin), (100vw - var(--max)) / 2 + var(--margin))); top: 128px; display: grid; gap: 0; z-index: 3; }
+    .index button { position: relative; display: flex; align-items: center; gap: 14px; height: 36px; color: var(--fg-2); transition: color 0.4s; font-weight: 520; }
+    .index li + li button::before { content: ''; position: absolute; left: 4.5px; bottom: 25px; height: 22px; width: 7px; border-inline: 2px solid currentColor; opacity: 0.5; }
+    .index .node { transition: border-width 0.5s var(--ease), color 0.4s; color: var(--steel); }
+    .index button:hover { color: var(--fg); } .index .done .node { color: var(--gold); }
+    .index .on { color: var(--fg); font-weight: 660; } .index .on .node { color: var(--gold); border-width: 8px; }
+    .stepx { position: absolute; inset: 0; padding: 0; pointer-events: none; }
+    .text { position: absolute; left: calc(max(var(--margin), (100vw - var(--max)) / 2 + var(--margin))); bottom: 9vh; width: min(30vw, 480px); opacity: 0; }
+    .card { position: absolute; right: calc(max(var(--margin), (100vw - var(--max)) / 2 + var(--margin))); top: 50%; margin: 0; width: min(56vw, 940px); height: min(66vh, 620px); translate: 0 calc(-50% + 34px); padding: 26px 30px 30px; transform-origin: 50% 0; will-change: transform, opacity; }
+    .stepx:first-of-type .text { opacity: 1; }
+    .card > div { flex: 1; min-height: 0; }
+
+    .c-rights { grid-template-rows: minmax(0, 1fr) auto auto; gap: 18px; }
+    .c-rights figure { min-height: 0; } .c-rights figure img { height: 100%; object-fit: cover; }
+    .c-rights dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; }
+    .c-attr { height: auto; font-size: 1.12rem; }
+    .c-val { grid-template-columns: 1fr 1.35fr; gap: 44px; } .c-val ul { display: grid; align-content: space-evenly; } .c-val li b { font-size: 1.2rem; }
+    .c-val figure { display: flex; flex-direction: column; min-height: 0; } .c-val svg { flex: 1; min-height: 0; height: auto; }
+    .c-str { grid-template-columns: repeat(3, 1fr); } .c-str > div { align-content: end; padding: 22px; } .c-str :global(.guilloche) { width: 270px; right: -54px; top: -44px; }
+    .c-str .muted { min-height: 3em; }
+    .c-sub { display: flex; flex-direction: column; justify-content: space-between; }
+    .c-sub ol { grid-template-columns: repeat(5, 1fr); gap: 0; padding-top: 12px; }
+    .c-sub li { position: relative; grid-template-columns: 1fr; gap: 8px; align-content: start; padding-right: 14px; }
+    .c-sub li:not(:last-child)::after { content: ''; position: absolute; left: 21px; right: 5px; top: 4.5px; height: 7px; border-block: 2px solid var(--gold); } .c-sub li:nth-child(n + 3)::after { border-color: var(--steel); }
+    .reg > div { height: 50px; }
+    .c-roy { grid-template-columns: 1.15fr 0.8fr 1.2fr; grid-template-rows: 1fr 1fr; gap: 0 14px; }
+    .c-roy ul { grid-row: 1 / 3; display: grid; gap: 10px; } .c-roy li { height: auto; margin: 0; } .c-roy svg { display: block; width: 100%; height: 100%; grid-row: 1 / 3; min-height: 0; }
+    .pool { align-self: end; margin-bottom: 10px; } .rep { align-self: start; padding: 10px 0 0 6px; }
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+/* Security-printing rosette, generated. Each instrument has its own frequency, as on the certificates. */
+interface Props { kind?: 'ipos' | 'ipls' | 'ipas'; class?: string }
+const { kind = 'ipos', class: cls = '' } = Astro.props;
+const conf = { ipos: { n: 12, m: 7, rings: 9, a: 0.16 }, ipls: { n: 18, m: 5, rings: 9, a: 0.2 }, ipas: { n: 8, m: 11, rings: 9, a: 0.13 } }[kind];
+const paths = Array.from({ length: conf.rings }, (_, r) => {
+  const base = 30 + r * 8;
+  const pts: string[] = [];
+  for (let i = 0; i <= 360; i += 2.5) {
+    const t = (i * Math.PI) / 180;
+    const rad = base * (1 + conf.a * Math.sin(conf.n * t + r * 0.7) * Math.cos((conf.m * t) / 1 + r * 0.35));
+    pts.push(`${(120 + rad * Math.cos(t)).toFixed(1)} ${(120 + rad * Math.sin(t)).toFixed(1)}`);
+  }
+  return 'M' + pts.join('L') + 'Z';
+});
+---
+<svg class:list={['guilloche', kind, cls]} viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="0.7" aria-hidden="true">
+  {paths.map((d) => <path d={d} />)}
+</svg>

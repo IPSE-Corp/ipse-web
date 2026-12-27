@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Statement from '../components/home/Statement.astro';
+import Securitizor from '../components/home/Securitizor.astro';
+import Instruments from '../components/home/Instruments.astro';
+import TradeFloor from '../components/home/TradeFloor.astro';
+import Slate from '../components/home/Slate.astro';
+import Services from '../components/home/Services.astro';
+import Patents from '../components/home/Patents.astro';
+import People from '../components/home/People.astro';
+import News from '../components/home/News.astro';
+import Invest from '../components/home/Invest.astro';
+import RailIndex from '../components/home/RailIndex.astro';
+---
+<Base tone="day" headerTone="night">
+  <RailIndex />
+  <Hero />
+  <Statement />
+  <Securitizor />
+  <Instruments />
+  <TradeFloor />
+  <Slate />
+  <Services />
+  <Patents />
+  <People />
+  <News />
+  <Invest />
+</Base>
+<script>
+  import { hero } from '../scripts/hero';
+  import { securitizor, instruments, tradeFloor, slate, peopleIndex, railIndex } from '../scripts/home';
+  hero();
+  securitizor();
+  instruments();
+  tradeFloor();
+  slate();
+  peopleIndex();
+  railIndex();
+</script>

@@ -1,0 +1,58 @@
+---
+import { getImage } from 'astro:assets';
+import strip from '../../assets/photo/ink-film.jpg';
+import score from '../../assets/photo/ink-score.jpg';
+import blueprint from '../../assets/photo/ink-blueprint.jpg';
+import logo from '../../data/logo.json';
+
+const pic = async (src: any) => (await getImage({ src, width: 1800, format: 'webp', quality: 74 })).src;
+const items = [
+  { code: 'IPOS', a: 'Ownership', b: 'Shares', href: '/ip-securities-types/intellectual-property-ownership-shares-ipos/', text: 'Investors directly co-own a piece of the intellectual property itself, be it a patent, trademark, copyright, or any other form of legally recognized IP.', one: 'Co-ownership share', two: 'Pass-through security', vb: '500 -10 800 740', img: await pic(strip), over: true, cls: 'own' },
+  { code: 'IPLS', a: 'Licensing', b: 'Shares', href: '/ip-securities-types/intellectual-property-licensing-shares-ipls/', text: 'Investors are part of the intellectual property’s economic journey, with a direct stake in the potential income derived from licensing the IP.', one: 'Licensing assignment share', two: 'Pass-through security', vb: '1240 0 860 640', img: await pic(score), over: false, cls: 'lic' },
+  { code: 'IPAS', a: 'Assignment', b: 'Shares', href: '/ip-securities-types/intellectual-property-assignment-shares-ipas/', text: 'Investors receive an assignment of a portion of the IP’s future royalties. The IP holder keeps ownership and control of the asset.', one: 'Royalties assignment share', two: 'Pass-through security', vb: '2230 10 900 740', img: await pic(blueprint), over: false, cls: 'asg' },
+];
+---
+<section class="ins" data-tone="day" data-tone-section data-chapter="Three instruments">
+  {items.map((it, i) => (
+    <article class:list={['pan', it.cls]} data-ins>
+      <div class="fig" data-fig aria-hidden="true">
+        <svg viewBox={it.vb} preserveAspectRatio="xMidYMid meet">
+          <defs><clipPath id={`c${i}`}><path clip-rule="evenodd" d={logo.ip} /><path clip-rule="evenodd" d={logo.se} /></clipPath></defs>
+          <path class="g" fill-rule="evenodd" d={logo.ip} /><path class="s" fill-rule="evenodd" d={logo.se} />
+          {!it.over && <image href={it.img} x={+it.vb.split(' ')[0] - +it.vb.split(' ')[2] * 0.5} y={+it.vb.split(' ')[1] - 120} width={+it.vb.split(' ')[2] * 2} height={+it.vb.split(' ')[3] + 240} preserveAspectRatio="xMidYMid slice" clip-path={`url(#c${i})`} />}
+        </svg>
+        {it.over && <img src={it.img} alt="" loading="lazy" />}
+      </div>
+      <div class="grid body">
+        <ul class="names glass">{items.map((x, k) => <li><button type="button" data-to={k} class={x.code === it.code ? 'on' : ''} aria-current={x.code === it.code ? 'true' : undefined}><span class="node"></span>{x.code}</button></li>)}</ul>
+        <h2 class="display t7"><span class="step">{it.a}</span><span class="step">{it.b}</span></h2>
+        <div class="txt glass"><p>{it.text}</p><a class="link" href={it.href}>{it.code} in detail</a></div>
+        <dl class="glass"><div><dt>First component</dt><dd>{it.one}</dd></div><div><dt>Second component</dt><dd>{it.two}</dd></div></dl>
+      </div>
+    </article>
+  ))}
+</section>
+<style>
+  .pan { position: relative; min-height: 100vh; min-height: 100svh; background: #d5dce0; color: var(--ink); overflow: clip; display: flex; }
+  .lic { background: #dfe4e7; } .asg { background: #cfd7dc; }
+  .fig { position: absolute; inset: 0; }
+  .fig svg { position: absolute; inset: 8% 0; width: 100%; height: 84%; will-change: transform; }
+  .g { fill: var(--gold); } .s { fill: #98a5ae; }
+  .fig img { position: absolute; inset: 0; translate: 23% 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; will-change: transform; }
+  .fig image { mix-blend-mode: multiply; }
+  .asg .s { fill: #a9b6bf; }
+  .body { position: relative; grid-template-rows: auto 1fr auto; padding-block: 108px 36px; row-gap: 32px; }
+  h2 { align-self: center; }
+  .names { display: flex; gap: 20px; padding: 14px 20px; justify-self: start; border-radius: 20px; } .names button { min-height: 28px; display: flex; gap: 10px; align-items: center; color: #5d6b75; font-weight: 560; } .names .on { color: var(--ink); } .names .on .node { border-width: 8px; color: var(--gold); }
+  .txt { max-width: 26rem; display: grid; gap: 16px; justify-items: start; font-weight: 500; padding: 24px 26px; }
+  dl { display: grid; gap: 12px; padding: 24px 26px; } dt { font-size: var(--t-00); color: #45545e; } dd { font-weight: 640; }
+  @media (max-width: 899px) { .fig img { translate: 46% -8%; } .fig svg { inset: 4% 0 auto; height: 58%; } .txt, dl { padding: 18px; } .body { padding-bottom: 24px; row-gap: 14px; } dl { grid-template-columns: 1fr 1fr; } h2 { margin-block: 26vh 6vh; } }
+  @media (min-width: 900px) {
+    .pan { position: sticky; top: 0; }
+    .names { grid-column: 1 / -1; }
+    h2 { grid-column: 2 / -1; padding-bottom: 6vh; }
+    .txt { grid-column: 1 / span 4; align-self: end; }
+    dl { grid-column: 9 / -1; align-self: end; justify-self: end; }
+  }
+  @media (max-height: 640px) { .pan { position: relative; } }
+</style>

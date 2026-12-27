@@ -1,0 +1,67 @@
+---
+import { sectors, movieColumns, filmColumns } from '../data/sectors';
+import Logo from './Logo.astro';
+interface Props { only?: string; start?: string; heading?: 'h2' | 'h3' }
+const { only, start = 'movie-project', heading: H = 'h3' } = Astro.props;
+const list = only ? sectors.filter((s) => s.id === only) : sectors;
+const defs = Object.fromEntries([...filmColumns, ...movieColumns].map(([, k, d]) => [k, d]));
+const alias: Record<string, string> = { 'Bud.M': 'Bud' };
+const note = (s: (typeof sectors)[number]) => s.own ? 'IPSE projects as shown on the sector display. Not an offer.' : `Board layout with example rows. None of these ${ { film: 'films', patent: 'patents', carbon: 'credits' }[s.id] } are issued or listed by IPSE.`;
+const def = (c: string) => defs[alias[c] ?? c] ?? '';
+---
+<div class="board" data-tone="night" data-board>
+  <div class="top">
+    <span class="brand"><Logo variant="mark" /></span>
+    {!only && <div class="tabs" role="tablist" aria-label="Market sectors">
+      {list.map((s) => <button type="button" role="tab" id={`tab-${s.id}`} aria-controls={`sec-${s.id}`} aria-selected={s.id === start ? 'true' : 'false'} tabindex={s.id === start ? 0 : -1}>{s.name}</button>)}
+    </div>}
+    <span class="state data"><i></i>Trading not yet open</span>
+  </div>
+  {list.map((s) => (
+    <div class="sec" role={only ? undefined : 'tabpanel'} id={`sec-${s.id}`} aria-labelledby={only ? undefined : `tab-${s.id}`} hidden={!only && s.id !== start} data-sec={s.id}>
+      <div class="cap"><H class="t3">{s.name} Market Sector</H><p class="data">Intellectual Property Securities (IPS) are neither stock or bonds, nor cryptos</p></div>
+      <div class="scroll" tabindex="0" role="region" aria-label={`${s.name} Market Sector board`} data-lenis-prevent-touch>
+        <table class="data">
+          <thead><tr>{s.columns.map((c, i) => <th scope="col" data-col={i} data-def={def(c)}>{c}</th>)}</tr></thead>
+          <tbody>
+            {s.rows.map((r, y) => <tr style={`--y:${y}`}>{r.map((v, i) => i === 0 ? <th scope="row" data-col={i}><span>{v}</span></th> : <td data-col={i}><span class={v ? '' : 'nil'}>{v || '–'}</span></td>)}</tr>)}
+            {Array.from({ length: Math.max(0, 6 - s.rows.length) }, () => <tr class="void" aria-hidden="true">{s.columns.map((_, i) => <td data-col={i}></td>)}</tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="foot small" data-foot data-default={note(s)}>{note(s)}</p>
+    </div>
+  ))}
+</div>
+<style>
+  .board { container-type: inline-size; background: linear-gradient(#0a161e, #0d1f29); color: #e9f1f6; border-radius: 10px; padding: 16px; height: 100%; display: flex; flex-direction: column; min-width: 0; --logo-g: var(--gold-lit); --logo-s: #dfe8ee; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .brand { width: 92px; }
+  .tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; order: 3; width: 100%; margin-inline: -4px; }
+  .tabs button { padding: 8px 14px; min-height: 40px; border-radius: 99px; white-space: nowrap; font-weight: 580; color: #a9bbc7; font-size: 0.97rem; }
+  .tabs button:hover { color: #fff; } .tabs button[aria-selected='true'] { background: var(--gold-lit); color: var(--ink); }
+  .state { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 0.95rem; color: #b6c6d0; }
+  .state i { width: 11px; height: 11px; border-radius: 50%; border: 3px solid var(--gold-lit); }
+  .sec { contain: layout paint style; display: flex; flex-direction: column; flex: 1; min-height: 0; } .sec[hidden] { display: none; }
+  .cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 20px 4px 14px; }
+  .cap p { color: #9fb2be; font-size: 1.05rem; }
+  .scroll { flex: 1; overflow: auto; min-height: 0; }
+  table { border-collapse: separate; border-spacing: 2px; width: 100%; min-width: 860px; height: 100%; font-size: clamp(0.84rem, 1.14cqi, 1.15rem); }
+  @container (max-width: 700px) { table { font-size: 1rem; } }
+  th, td { text-align: left; padding: 0 clamp(6px, 0.74cqi, 13px); height: 46px; background: #12303d; font-weight: 480; line-height: 1.12; transition: background 0.3s, color 0.3s; }
+  td:nth-child(even), tbody th:nth-child(even) { background: #0f2935; }
+  thead th { background: transparent; color: var(--gold-lit); font-weight: 600; height: 38px; border-bottom: 2px solid var(--gold); cursor: help; white-space: nowrap; }
+  tbody th { font-weight: 660; }
+  .nil { opacity: 0.35; }
+  .void td { background: #0d222c; }
+  :global(.col-on) { background: #1d4a5c !important; color: #fff; }
+  thead :global(.col-on) { background: var(--gold-lit) !important; color: var(--ink) !important; }
+  .foot { padding: 14px 4px 0; color: #b6c6d0; min-height: 3.6em; }
+  @keyframes flap { 0% { transform: rotateX(88deg); opacity: 0.2; } 60% { transform: rotateX(-14deg); } 100% { transform: none; opacity: 1; } }
+  tbody tr:not(.void) > * { animation: flap 0.6s var(--ease) both; animation-delay: calc(var(--y, 0) * 55ms); transform-origin: 50% 0; }
+  @media (min-width: 900px) { .tabs { order: 0; width: auto; } .foot { min-height: 2.9em; } }
+</style>
+<script>
+  import { boards } from '../scripts/board';
+  boards();
+</script>

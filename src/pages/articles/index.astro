@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Subnav from '../../components/Subnav.astro';
+import NextUp from '../../components/NextUp.astro';
+import PostIndex from '../../components/PostIndex.astro';
+---
+<Base title="Articles" tone="paper" headerTone="day" description="A new paradigm in IP finance: articles on direct securitization, movie finance and IP protection.">
+  <PageHero lines={['Articles']} compact crop="key" />
+  <Subnav group="Insights" />
+  <PostIndex section="articles" />
+  <NextUp label="Knowledge" href="/knowledge/" />
+</Base>

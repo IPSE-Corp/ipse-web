@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Subnav from '../../components/Subnav.astro';
+import NextUp from '../../components/NextUp.astro';
+import { Image } from 'astro:assets';
+import { films, series } from '../../data/slates';
+import { img } from '../../data/images';
+const s = [{ t: 'Film slate', n: films.length, u: 'films', l: films.slice(6, 14), href: 'film-slate' }, { t: 'Television slate', n: series.length, u: 'television titles', l: series.slice(5, 13), href: 'television-slate' }];
+---
+<Base title="Securitizations" tone="paper" headerTone="night" description="Exodus Entertainment Studios film and television slates.">
+  <PageHero lines={['Securitizations']} image={img('photo/projector')} crop="run" pos="30% 50%" lede="Movies, music and patents. The first agreements are in movies: Crypto Kings, signed December 8th, 2023, and the Exodus film and television slates, three days later." />
+  <Subnav group="Markets" />
+  <section class="s"><div class="wrap">
+    <h2 class="t4">Exodus Entertainment Studios</h2>
+    {s.map((x) => (
+      <a href={`/securitizations/movies/exodus-entertainment-studios/${x.href}/`} data-reveal>
+        <span class="i">{x.l.map((t) => <Image src={img(`slate/${t.id}`)} alt="" height={260} loading="lazy" />)}</span>
+        <b class="display t5">{x.t}</b><span>{x.n} {x.u}</span><i class="node g"></i>
+      </a>
+    ))}
+  </div></section>
+  <NextUp label="Film slate" href="/securitizations/movies/exodus-entertainment-studios/film-slate/" />
+</Base>
+<style>
+  .s { background: var(--paper); padding-block: calc(var(--u) * 8) calc(var(--u) * 10); }
+  a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 20px; text-decoration: none; margin-top: 48px; } a b { margin-top: 18px; }
+  .i { grid-column: 1 / -1; display: flex; gap: 8px; height: 200px; overflow: hidden; border-radius: 16px; } .i :global(img) { height: 100%; width: auto; max-width: none; flex: 1 0 auto; object-fit: cover; transition: flex-grow 0.8s var(--ease); }
+  .node { width: 28px; height: 28px; border-width: 8px; grid-column: 2; grid-row: 2 / 4; transition: border-width 0.4s; } a:hover .node { border-width: 14px; }
+  @media (min-width: 900px) { .i { height: 280px; } }
+</style>

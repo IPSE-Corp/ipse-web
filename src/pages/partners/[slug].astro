@@ -1,0 +1,26 @@
+---
+import Article from '../../layouts/Article.astro';
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'deschenaux-barber-partners' }, props: { t: 'Deschenaux, Barber & Partners', lines: ['Deschenaux,', 'Barber', '& Partners'], url: 'https://deschenaux.com/', next: { label: 'Swiss Financiers', href: '/partners/swiss-financiers/' } } },
+    { params: { slug: 'swiss-financiers' }, props: { t: 'Swiss Financiers', lines: ['Swiss', 'Financiers'], next: { label: 'Contact', href: '/contact/' } } },
+  ];
+}
+const { t, lines, url, next } = Astro.props as any; const { slug } = Astro.params;
+---
+<Article title={t} lines={lines} compact crop="weave" group="Company" current="/partners/" next={next}>
+  {slug === 'deschenaux-barber-partners' ? <>
+    <p>We are international financial jurists because we believe going into litigation is already a failure. We do not believe in solutions arising from the courts of law.</p>
+    <p>Our legal team is entrepreneurial and tends to avoid litigation as much as possible.</p>
+    <p>We firmly believe that making money on the misery and strife of others is not a harmonious lifestyle.</p>
+    <p>This positive attitude allows us to be credible to our customers on important business, because they know they engage a representative without enemies from past disputes unrelated to them.</p>
+    <p>We believe that the modern lawyer must join forces with other professions and skills such as finance, marketing & communication.</p>
+    <p><a href={url} target="_blank" rel="noopener">Visit website</a></p>
+  </> : <>
+    <p>Swiss Financiers is particularly designed to support entrepreneur-driven companies.</p>
+    <p>Our unique market position as a <strong>dealmaker</strong> is at the crossroads of advisory, debt and investment banking, without competing with them.</p>
+    <p><strong>Swiss Financiers</strong> orchestrates Companies’ requirements for capital through Initial Public Offering (IPO), by financing and managing the listing process on security stock markets. The cost of going public is financed either through debt and/or equity.</p>
+    <p>We are able to fast-track the process by which Companies gain access to public funding on the securities market with our fin-tech platform.</p>
+    <p>Swiss Financiers Inc. was established in Delaware in November 2018 to provide best of class services to list companies on the public markets efficiently and successfully. Swiss Financiers has three office locations: New York, Los Angeles, U.S.A. and Geneva, Switzerland.</p>
+  </>}
+</Article>

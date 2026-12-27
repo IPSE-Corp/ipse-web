@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Subnav from '../../components/Subnav.astro';
+import NextUp from '../../components/NextUp.astro';
+import { Image } from 'astro:assets';
+import { img } from '../../data/images';
+const p = [
+  { t: 'Deschenaux, Barber & Partners', href: '/partners/deschenaux-barber-partners/', im: 'art/dbp', bg: '#000', x: 'We are international financial jurists because we believe going into litigation is already a failure.' },
+  { t: 'Swiss Financiers', href: '/partners/swiss-financiers/', im: 'art/swiss-financiers', bg: '#fff', x: 'Particularly designed to support entrepreneur-driven companies. Our unique market position as a dealmaker is at the crossroads of advisory, debt and investment banking.' },
+];
+---
+<Base title="Partners" tone="paper" headerTone="day" description="Deschenaux, Barber & Partners and Swiss Financiers.">
+  <PageHero lines={['Partners']} compact crop="weave" lede="Legal and financial partners who work alongside IPSE." />
+  <Subnav group="Company" />
+  <section class="s"><div class="wrap">{p.map((x) => <a href={x.href} data-reveal><span class="l" style={`background:${x.bg}`}><Image src={img(x.im)} alt={x.t} widths={[500, 1000]} sizes="50vw" /></span><b class="t3">{x.t}</b><span class="muted">{x.x}</span><span class="link">Read more</span></a>)}</div></section>
+  <NextUp label="Contact" href="/contact/" />
+</Base>
+<style>
+  .s { background: var(--paper); padding-block: calc(var(--u) * 8) calc(var(--u) * 10); } .wrap { display: grid; gap: 56px var(--gap); }
+  a { display: grid; gap: 14px; justify-items: start; align-content: start; text-decoration: none; } b { font-weight: 560; margin-top: 10px; }
+  .l { width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; } .l :global(img) { width: 82%; }
+  @media (min-width: 900px) { .wrap { grid-template-columns: 1fr 1fr; } }
+</style>

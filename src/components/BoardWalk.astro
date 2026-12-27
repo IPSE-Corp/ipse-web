@@ -1,0 +1,46 @@
+---
+/* The sector pages explain the board column by column. Here the board stays in view
+   and the column being explained lights up as you read. */
+import MarketBoard from './MarketBoard.astro';
+const { sector, columns, intro } = Astro.props as { sector: string; columns: [string, string, string][]; intro: string };
+---
+<section class="bw" data-walk>
+  <div class="grid">
+    <div class="st"><MarketBoard only={sector} heading="h2" /></div>
+    <div class="tx">
+      <p class="t2">{intro}</p>
+      <ol>{columns.map(([t, k, d]) => <li data-key={k}><span class="k data">{k}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    </div>
+  </div>
+</section>
+<style>
+  .bw { background: linear-gradient(var(--paper), var(--day)); padding-block: calc(var(--u) * 6) calc(var(--u) * 12); }
+  .st { height: 500px; position: sticky; top: 92px; z-index: 5; margin-bottom: 32px; }
+  @media (max-width: 899px) { .st { height: 390px; } .st :global(.void:nth-child(n + 4)) { display: none; } }
+  ol { margin-top: 48px; }
+  li { padding: 22px 0; border-top: 1px solid var(--line); display: grid; gap: 4px; transition: opacity 0.4s; }
+  li h3 { font-size: var(--t-1); font-weight: 600; } li p { color: var(--fg-2); max-width: 34rem; }
+  .k { color: var(--accent); font-weight: 640; font-size: 1.05rem; }
+  li:global(.on) { box-shadow: inset 0 3px 0 -0px var(--gold); }
+  @media (min-width: 1100px) {
+    .st { grid-column: 1 / span 8; grid-row: 1; height: min(620px, 76vh); top: 110px; margin: 0; }
+    .tx { grid-column: 9 / -1; padding-left: 12px; } li { min-height: 24vh; align-content: center; } ol { margin-bottom: 24vh; }
+  }
+</style>
+<script>
+  import { lightColumn } from '../scripts/board';
+  document.querySelectorAll<HTMLElement>('[data-walk]').forEach((w) => {
+    const sec = w.querySelector<HTMLElement>('[data-sec]')!; const items = [...w.querySelectorAll<HTMLElement>('li[data-key]')];
+    const heads = [...sec.querySelectorAll<HTMLElement>('thead th')]; const sc = sec.querySelector<HTMLElement>('.scroll')!; let last = -2;
+    const upd = () => {
+      const y = innerHeight * (innerWidth < 1100 ? 0.8 : 0.5); let on = -1;
+      items.forEach((l, i) => { if (l.getBoundingClientRect().top < y) on = i; });
+      if (on === last) return; last = on;
+      items.forEach((l, i) => l.classList.toggle('on', i === on));
+      const h = on < 0 ? undefined : heads.find((t) => t.textContent!.replace('.M', '') === items[on].dataset.key!.replace('.M', '') );
+      lightColumn(sec, h ? +h.dataset.col! : null);
+      if (h) sc.scrollTo({ left: h.offsetLeft - sc.clientWidth / 2 + h.offsetWidth / 2, behavior: 'smooth' });
+    };
+    addEventListener('scroll', upd, { passive: true }); upd();
+  });
+</script>

@@ -1,0 +1,6 @@
+---
+import S from '../../../../components/SlatePage.astro';
+import { films } from '../../../../data/slates';
+import { img } from '../../../../data/images';
+---
+<S list={films} title="Exodus Film Slate" lines={['Film slate']} unit="Budget" lede={`Exodus Entertainment Studios. ${films.length} films, from faith based drama to Wall Street biography.`} image={img('photo/projector')} next={{ label: 'Television slate', href: '/securitizations/movies/exodus-entertainment-studios/television-slate/' }} />

@@ -1,0 +1,55 @@
+---
+import { site } from '../data/site';
+interface Props { kind: 'contact' | 'invest' }
+const { kind } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+---
+<form class="fm" data-form data-endpoint={endpoint} data-mail={site.email} data-kind={kind} method="post" action={endpoint || `mailto:${site.email}`} novalidate>
+  <div class="two">
+    <label>First name<input name="first_name" autocomplete="given-name" required /></label>
+    {kind === 'invest' ? <label>Last name<input name="last_name" autocomplete="family-name" required /></label> : <label>Email address<input type="email" name="email" autocomplete="email" required /></label>}
+  </div>
+  {kind === 'invest' && <div class="two"><label>Email address<input type="email" name="email" autocomplete="email" required /></label><label>Phone number<input type="tel" name="phone" autocomplete="tel" required /></label></div>}
+  {kind === 'contact' && <label>I am writing about<select name="subject" data-subject>
+    <option value="general">A general question</option><option value="ip-owner">Bringing IP to the Securitizor</option><option value="subscription">Investor subscriptions</option><option value="invest">Investing in IPSE</option><option value="shareholder">Shareholder access</option><option value="press">Press</option>
+  </select></label>}
+  <label>Message<textarea name="message" rows={kind === 'invest' ? 4 : 6} required={kind === 'contact'}></textarea></label>
+  <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+  {kind === 'invest' && <label class="ck"><input type="checkbox" name="interest" value="yes" checked /><span>I am interested in investing</span></label>}
+  <button class="btn" type="submit">{kind === 'invest' ? 'Express interest' : 'Send message'}</button>
+  <p class="st" role="status" data-status></p>
+</form>
+<style>
+  .fm { display: grid; gap: 20px; } .two { display: grid; gap: 20px; }
+  label { display: grid; gap: 6px; font-weight: 580; }
+  input:not([type='checkbox']), textarea, select { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgb(11 23 31 / 0.28); background: rgb(255 255 255 / 0.75); color: var(--ink); font-weight: 460; min-height: 52px; } textarea { resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+  .bad input, .bad textarea { border-color: #a5301c !important; } .bad::after { content: attr(data-err); color: #a5301c; font-size: var(--t-00); font-weight: 500; }
+  .ck { display: flex; align-items: center; gap: 12px; } .ck input { width: 20px; height: 20px; accent-color: var(--gold-ink); }
+  .hp { position: absolute; left: -9999px; } .btn { justify-self: start; } .st:empty { display: none; }
+  @media (min-width: 700px) { .two { grid-template-columns: 1fr 1fr; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-form]').forEach((f) => {
+    const s = f.querySelector<HTMLSelectElement>('[data-subject]'); const q = new URLSearchParams(location.search).get('subject');
+    if (s && q && [...s.options].some((o) => o.value === q)) s.value = q;
+    const st = f.querySelector<HTMLElement>('[data-status]')!;
+    f.querySelectorAll('input,textarea').forEach((i) => i.addEventListener('input', () => i.closest('label')!.classList.remove('bad')));
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault(); let first: HTMLElement | null = null;
+      f.querySelectorAll<HTMLInputElement>('input,textarea').forEach((i) => { const l = i.closest('label')!; const ok = i.checkValidity(); l.classList.toggle('bad', !ok); if (!ok) { l.dataset.err = i.type === 'email' && i.value ? 'Enter a complete email address, like name@company.com.' : 'Please fill this in.'; first ??= i; } });
+      if (first) { (first as HTMLElement).focus(); return; }
+      const d = new FormData(f); if (d.get('website')) return;
+      if (f.dataset.endpoint) {
+        st.textContent = 'Sending…';
+        try { const r = await fetch(f.dataset.endpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } }); if (!r.ok) throw 0; f.reset(); st.textContent = 'Your message was sent. We will reply by email.'; }
+        catch { st.textContent = `The message could not be sent. Please write to ${f.dataset.mail}.`; }
+        return;
+      }
+      const label = s ? s.selectedOptions[0].textContent : 'I am interested in investing';
+      const body = [...d.entries()].filter(([k, v]) => !['website', 'subject', 'interest'].includes(k) && v).map(([k, v]) => `${k.replace('_', ' ')}: ${v}`).join('\n');
+      location.href = `mailto:${f.dataset.mail}?subject=${encodeURIComponent(label!)}&body=${encodeURIComponent(body)}`;
+      st.textContent = 'Your email application is opening with the message ready to send.';
+    });
+  });
+</script>

@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<Base title="Page not found" tone="day">
+  <PageHero lines={['This page', 'has moved']} crop="nodes" lede="The site has been rebuilt and some addresses have changed. The main menu lists every page, or start from the home page.">
+    <a class="btn" href="/">Go to the home page</a>
+  </PageHero>
+</Base>

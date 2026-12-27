@@ -1,0 +1,10 @@
+---
+import logo from '../data/logo.json';
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" fill-rule="evenodd"><defs>
+  <path id="lg-head" class="lg" d={logo.head} /><path id="lg-ip" class="lg" d={logo.ip} /><path id="lg-se" class="ls" d={logo.se} /><path id="lg-tag" class="ls" d={logo.tag} />
+</defs></svg>
+<style is:global>
+  .lg { fill: var(--logo-g, var(--gold)); fill-rule: evenodd; }
+  .ls { fill: var(--logo-s, var(--steel)); fill-rule: evenodd; }
+</style>

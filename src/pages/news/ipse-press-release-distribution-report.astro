@@ -1,0 +1,16 @@
+---
+import Article from '../../layouts/Article.astro';
+import { Image } from 'astro:assets';
+import { img } from '../../data/images';
+---
+<Article title="Results of the Recent Press Release on IPSE’s Innovations" lines={['479 medias', 'published']} lede="Results of the press release campaign published on November 29, 2024, focused on the launch of Intellectual Property Securities." crop="run" group="Insights" current="/news/" next={{ label: 'Press', href: '/press/' }}>
+  <h2>Key metrics</h2>
+  <ul><li><strong>Total potential reach:</strong> 40 million viewers globally.</li><li><strong>Total full-page placements:</strong> 479 across media platforms.</li></ul>
+  <h2>Major media coverage</h2>
+  <ul><li><strong>APNews:</strong> 23 million potential views, ranked 91st globally in domain rating.</li><li>Coverage across platforms such as KTTC, WBNG, and WAOW, contributing to an international footprint.</li></ul>
+  <h2>Audience engagement</h2>
+  <ul><li>Predominantly in the 25-44 age group, covering key demographics in the United States, Canada, and the United Kingdom.</li><li>Targeted reach in financial, business, and technology segments, ensuring alignment with our strategic goals.</li></ul>
+  <h2>Impact highlights</h2>
+  <p>This press release has not only amplified awareness about IPSE’s innovative asset class but also positioned us as leaders in the intellectual property securities market. The coverage is expected to foster interest among stakeholders, partners, and investors.</p>
+  <Image slot="aside" src={img('news/distribution-report')} alt="Distribution report cover: 40M potential reach, 479 placements" width={900} style="width:100%;border-radius:12px;border:1px solid var(--line)" />
+</Article>

@@ -1,0 +1,26 @@
+---
+import { offices } from '../../data/site';
+---
+<section class="section st" data-tone="day" data-tone-section data-chapter="Why IPSE exists">
+  <div class="grid">
+    <p class="t5 say" data-words>The founders and their team are convinced that IP securitization is necessary, and that it will financially help to sustain research and creative projects.</p>
+    <dl>
+      <div data-reveal><dt>Incorporated</dt><dd>December 22nd, 2014, in the state of Delaware</dd></div>
+      <div data-reveal><dt>Patent</dt><dd>US 12,548,078 B2, for transactions relating to intellectual property securities</dd></div>
+      <div data-reveal><dt>Offices</dt><dd>Wall Street, Los Angeles and Geneva</dd></div>
+      <div data-reveal><dt>Direct</dt><dd>No company, special-purpose vehicle or trust between investor and IP</dd></div>
+    </dl>
+  </div>
+</section>
+<style>
+  .st { padding-block: calc(var(--u) * 14); }
+  .say { font-weight: 480; letter-spacing: -0.03em; line-height: 1.1; }
+  dl { display: grid; gap: 28px; margin-top: calc(var(--u) * 9); }
+  dl div { border-top: 1px solid var(--line); padding-top: 14px; }
+  dt { font-weight: 620; }
+  dd { color: var(--fg-2); margin-top: 6px; max-width: 26ch; }
+  @media (min-width: 900px) {
+    .say { grid-column: 1 / span 11; }
+    dl { grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+  }
+</style>

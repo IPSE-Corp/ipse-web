@@ -1,0 +1,26 @@
+---
+import Article from '../../layouts/Article.astro';
+import Guilloche from '../../components/Guilloche.astro';
+import { getEntry, render } from 'astro:content';
+import { img } from '../../data/images';
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'intellectual-property-ownership-shares-ipos' }, props: { id: 'ipos', code: 'IPOS', lines: ['Ownership', 'Shares'], im: 'photo/film-strip', crop: 'key', metal: 'gold', cert: 'cert-ownership', next: { label: 'Licensing Shares', href: '/ip-securities-types/intellectual-property-licensing-shares-ipls/' } } },
+    { params: { slug: 'intellectual-property-licensing-shares-ipls' }, props: { id: 'ipls', code: 'IPLS', lines: ['Licensing', 'Shares'], im: 'photo/score', crop: 'weave', metal: 'gold', cert: 'cert-licensing', next: { label: 'Assignment Shares', href: '/ip-securities-types/intellectual-property-assignment-shares-ipas/' } } },
+    { params: { slug: 'intellectual-property-assignment-shares-ipas' }, props: { id: 'ipas', code: 'IPAS', lines: ['Assignment', 'Shares'], im: 'photo/blueprint', crop: 'nodes', metal: 'silver', cert: 'cert-assignment', next: { label: 'Market sectors', href: '/ips-markets-sectors/' } } },
+  ];
+}
+const { id, code, lines, im, crop, metal, cert, next } = Astro.props as any;
+const e = (await getEntry('pages', id))!;
+const { Content, headings } = await render(e);
+import { Image } from 'astro:assets';
+---
+<Article title={`${e.data.title} (${code})`} lines={lines} lede={`Intellectual Property ${lines[0]} Shares, ${code}.`} image={img(im)} crop={crop} metal={metal} group="Securitizor" current="/ip-securities-types/" headings={headings} next={next}>
+  <Content />
+  <figure class="cert" slot="after"><div class="wrap"><Image src={img(`art/${cert}`)} alt={`Specimen ${code} certificate`} widths={[600, 1000]} sizes="(min-width: 900px) 900px, 92vw" /><figcaption class="small">Specimen certificate</figcaption></div></figure>
+</Article>
+<style>
+  .cert { background: linear-gradient(var(--paper), var(--day)); padding-bottom: calc(var(--u) * 10); }
+  .cert :global(img) { margin-inline: auto; width: min(900px, 100%); box-shadow: 0 40px 80px -40px rgb(11 23 31 / 0.5); }
+  figcaption { text-align: center; margin-top: 16px; color: var(--fg-2); }
+</style>

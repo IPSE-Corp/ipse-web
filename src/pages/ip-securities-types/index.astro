@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Subnav from '../../components/Subnav.astro';
+import NextUp from '../../components/NextUp.astro';
+import Certificates from '../../components/Certificates.astro';
+---
+<Base title="IP Securities Types" tone="paper" headerTone="day" description="Intellectual Property Ownership Shares (IPOS), Licensing Shares (IPLS) and Assignment Shares (IPAS).">
+  <PageHero lines={['Three types', 'of IPS']} crop="weave" lede="Each combines a form of IP rights transfer with a pass-through revenue structure. What differs is the right the investor receives." />
+  <Subnav group="Securitizor" />
+  <Certificates />
+  <NextUp label="IPS explained" href="/intellectual-property-securities-explained/" />
+</Base>

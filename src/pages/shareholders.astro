@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Subnav from '../components/Subnav.astro';
+import NextUp from '../components/NextUp.astro';
+const d = ['Financial statements', 'Profits and losses', 'Auditors’ notes', 'History', 'Data room', 'Shareholders’ meetings'];
+---
+<Base title="Shareholders" tone="paper" headerTone="day" description="Shareholder records are password protected.">
+  <PageHero lines={['Shareholders']} compact crop="key" metal="silver" lede="These records are password protected and open to shareholders only." />
+  <Subnav group="Investors" />
+  <section class="s"><div class="grid">
+    <ul>{d.map((x) => <li><b class="t2">{x}</b><span class="lock" aria-hidden="true"></span><span class="sr">Protected</span></li>)}</ul>
+    <div class="box"><h2 class="t2">Access</h2><p>These pages ask for a password. To request access, write to us.</p><a class="btn" href="/contact/?subject=shareholder">Request access</a><a class="link" href="/meetings/">Meeting calendar</a></div>
+  </div></section>
+  <NextUp label="Meetings" href="/meetings/" metal="silver" />
+</Base>
+<style>
+  .s { background: var(--paper); padding-block: calc(var(--u) * 7) calc(var(--u) * 11); }
+  li { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  /* the keyhole from the logo */
+  .lock { width: 24px; height: 36px; flex: none; background: radial-gradient(circle at 12px 12px, var(--steel) 9px, transparent 9.6px), linear-gradient(var(--steel), var(--steel)) 50% 100% / 7px 20px no-repeat; border-radius: 4px; }
+  .box { margin-top: 40px; background: var(--day); border-radius: 20px; padding: 30px; display: grid; gap: 18px; justify-items: start; align-self: start; }
+  @media (min-width: 900px) { ul { grid-column: 1 / span 7; } .box { grid-column: 9 / -1; margin: 0; } }
+</style>

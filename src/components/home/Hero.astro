@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import dusk from '../../assets/photo/manhattan-dusk.jpg';
+import Logo from '../Logo.astro';
+---
+<section class="hero" data-tone="night" data-tone-section data-hero data-chapter="Welcome to IPSE">
+  <div class="stage">
+    <Image src={dusk} alt="" class="still" widths={[900, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="stillhead" aria-hidden="true"><Logo variant="head" /></div>
+    <canvas aria-hidden="true" data-glass></canvas>
+
+    <div class="safe">
+    <div class="grid first" data-first>
+      <h1 class="display t7">
+        <span class="step">Intellectual</span>
+        <span class="step">Property</span>
+        <span class="step">Securities</span>
+        <span class="sr">Corporation</span>
+      </h1>
+      <div class="lede glass" data-tone="night">
+        <p class="t1">Specialized in the securitization of intellectual property. An innovative, patented method and toolset to finance about any form of production, from motion pictures to music, and any invention, through patents and copyrights.</p>
+        <div class="actions">
+          <a class="btn gold-fill" href="/securitizor/">See the Securitizor</a>
+          <a class="btn ghost" href="/invest/">Invest in IPSE</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cap c1" data-cap>
+      <h2 class="display t6">Intellectual Property</h2>
+      <p class="t1">Copyright, patent, trademark. One movie, one song, one book, one design, one invention you truly believe in.</p>
+    </div>
+    <div class="cap c2" data-cap>
+      <h2 class="display t6">Securities</h2>
+      <p class="t1">A fractional ownership of intellectual property, with a particular focus on the right to royalties.</p>
+    </div>
+    <div class="cap c3" data-cap>
+      <p class="t2">We cover the full cost and the life cycle of your intellectual property.</p>
+      <a class="link" href="/about/">About the corporation</a>
+    </div>
+    <button type="button" class="cue" data-cue><i aria-hidden="true"></i>Scroll</button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; height: 420vh; background: var(--ink); color: var(--fg); }
+  .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  /* the picture fills the tallest view a phone can show; the words stay inside the shortest */
+  .safe { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; z-index: 1; }
+  .cue { display: none; }
+  .cue i { width: 12px; height: 46px; border-inline: 3px solid rgb(255 255 255 / 0.45); position: relative; overflow: hidden; }
+  .cue i::after { content: ''; position: absolute; inset: 0 -3px; border-inline: 3px solid #fff; animation: fall 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+  @keyframes fall { from { transform: translateY(-100%); } 70%, to { transform: translateY(100%); } }
+  .still, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  canvas { opacity: 0; transition: opacity 1.2s; }
+  .hero:global([data-live]) canvas { opacity: 1; }
+  .stillhead { position: absolute; left: -4vw; top: 6vh; height: 90vh; opacity: 0.5; --logo-g: rgb(242 198 97 / 0.7); }
+  .stillhead :global(svg) { height: 100%; }
+  .hero:global([data-live]) .stillhead { display: none; }
+
+  .first { position: absolute; inset: 0; height: 100%; align-content: end; padding-bottom: calc(var(--u) * 4); }
+  h1 { text-shadow: 0 2px 40px rgb(11 23 31 / 0.28); }
+  .lede { margin-top: calc(var(--u) * 3); display: grid; gap: calc(var(--u) * 3); }
+  .lede p { text-shadow: 0 1px 18px rgb(11 23 31 / 0.55); }
+  @media (max-width: 899px) {
+    .lede.glass { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; } .lede.glass::before { display: none; }
+    .first { padding-bottom: calc(var(--u) * 3); }
+    .lede { margin-top: calc(var(--u) * 2.5); gap: calc(var(--u) * 2.5); } .lede p { font-size: var(--t-0); line-height: 1.5; }
+    .actions { flex-wrap: nowrap; gap: 6px; } .actions .btn { font-size: 0.92rem; min-height: 48px; padding: 0 6px 0 18px; gap: 10px; white-space: nowrap; } .actions .btn::after { width: 32px; height: 32px; border-width: 10px; } .actions .btn.ghost { padding: 0 14px; }
+    .stage::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgb(11 23 31 / 0.66) 60%); pointer-events: none; }
+  }
+  .cap { position: absolute; opacity: 0; visibility: hidden; }
+  .cap p { margin-top: 16px; text-shadow: 0 1px 18px rgb(11 23 31 / 0.6); }
+  .cap h2 { text-shadow: 0 2px 40px rgb(11 23 31 / 0.35); }
+  .cap { left: var(--margin); right: var(--margin); bottom: calc(var(--u) * 5); }
+
+  @media (min-width: 900px) {
+    h1 { grid-column: 5 / -1; font-size: min(var(--t-7), 14vh); }
+    .lede { grid-column: 8 / -1; padding: 26px 30px 28px; margin-top: calc(var(--u) * 2.5); } .lede p { text-shadow: none; font-size: 1.2rem; }
+    .cue { display: inline-flex; align-items: center; gap: 14px; position: absolute; left: var(--margin); bottom: 36px; font-weight: 600; min-height: 46px; }
+    .first { padding-bottom: calc(var(--u) * 4); } .actions { flex-wrap: nowrap; } .actions .btn { white-space: nowrap; }
+    .cap { bottom: calc(var(--u) * 4); }
+    .c1, .c2 { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: end; }
+    .c1 h2, .c2 h2 { grid-column: 1 / span 8; white-space: nowrap; }
+    .c1 p, .c2 p { grid-column: 9 / -1; margin: 0 0 6px; }
+    .c3 { text-align: center; bottom: calc(var(--u) * 7); display: grid; justify-items: center; gap: 24px; }
+    .c3 p { max-width: 24em; margin: 0; }
+  }
+  @media (min-width: 900px) and (max-height: 800px), (min-width: 900px) and (max-width: 1200px) { .lede { padding: 20px 24px; gap: 18px; margin-top: 22px; } .lede p { font-size: 1.05rem; line-height: 1.45; } .actions .btn { min-height: 46px; padding-left: 18px; gap: 12px; font-size: 0.97rem; } .actions .btn::after { width: 30px; height: 30px; border-width: 9px; } .actions .btn.ghost { padding: 0 18px; } }
+  @media (min-width: 900px) and (max-width: 1200px) { .lede { grid-column: 7 / -1; } }
+  @media (prefers-reduced-motion: reduce) { .hero { height: 100svh; } }
+</style>

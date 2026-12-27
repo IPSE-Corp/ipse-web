@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Subnav from '../../components/Subnav.astro';
+import NextUp from '../../components/NextUp.astro';
+import BoardWalk from '../../components/BoardWalk.astro';
+import { filmColumns } from '../../data/sectors';
+import { img } from '../../data/images';
+---
+<Base title="Film Market Sector" tone="paper" headerTone="night" description="The IPSE Film Market Sector for films already made.">
+  <PageHero lines={['Film', 'Market Sector']} image={img('photo/cinema')} crop="nodes" metal="silver" lede="For films already made. These securities are neither shares or bonds, nor crypto tokens." />
+  <Subnav group="Markets" />
+  <BoardWalk sector="film" columns={filmColumns} intro="This is the IPSE Film Market Sector listing Intellectual Property Securities for films already made. Let’s examine, one by one, all the columns composing this market sector." />
+  <NextUp label="Securitizations" href="/securitizations/" />
+</Base>

@@ -1,0 +1,106 @@
+---
+import Logo from './Logo.astro';
+import { nav, pagePath } from '../data/site';
+const { tone = 'day' } = Astro.props;
+const path = pagePath(Astro.url);
+---
+<header class="hd" data-tone={tone} data-header>
+  <div class="bar">
+    <a class="brand" href="/" aria-label="IPSE, home"><Logo variant="mark" /></a>
+    <nav class="top" aria-label="Main">
+      {nav.map((g, i) => (
+        <div class="item">
+          <button type="button" class:list={['tab', { on: g.links.some((l) => path.startsWith(l.href) || (l.href === '/ipo/' && path === '/ipo-planning/')) }]} aria-expanded="false" aria-controls={`menu-${i}`} data-menu={i}>{g.label}</button>
+        </div>
+      ))}
+    </nav>
+    <a class="cta" href="/contact/">Contact</a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="mobile" data-burger><span class="sr">Menu</span><i></i><i></i></button>
+  </div>
+  <div class="panel" data-panel>
+    {nav.map((g, i) => (
+      <div class="sheet" id={`menu-${i}`} data-sheet={i} hidden>
+        <div class="intro">
+          <p class="t3">{g.intro}</p>
+          <a class="link" href={g.href}>{g.label}</a>
+        </div>
+        <ul>
+          {g.links.map((l) => (
+            <li><a href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined} aria-current={l.href === path ? 'page' : undefined}>
+              <span class="node"></span><span><b>{l.label}</b><small>{l.note}</small></span>
+            </a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <div class="mobile" id="mobile" data-mobile data-tone="night" data-lenis-prevent hidden>
+    {nav.map((g) => (
+      <details name="mnav">
+        <summary>{g.label}<span class="node"></span></summary>
+        <ul>{g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </details>
+    ))}
+    <a class="btn gold-fill" href="/contact/">Contact</a>
+  </div>
+</header>
+
+<style>
+  .hd { position: fixed; inset: 0 0 auto; z-index: 100; color: var(--fg); padding: 16px; pointer-events: none; transition: color 0.4s; }
+  .bar, .panel, .mobile { pointer-events: auto; }
+  .bar {
+    position: relative; display: flex; align-items: center; gap: 24px; height: 64px; padding: 0 14px 0 22px;
+    max-width: calc(var(--max) - 32px); margin-inline: auto; border-radius: 999px;
+    border: 1px solid transparent; transition: background 0.5s, border-color 0.5s, box-shadow 0.5s;
+  }
+  .hd[data-stuck] .bar, .hd[data-open] .bar {
+    background: var(--glass); border-color: var(--line);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+  }
+  .brand { width: 132px; flex: none; }
+  .hd[data-tone='night'] { --logo-g: var(--gold-lit); --logo-s: #e6edf2; }
+  .top { display: none; margin-inline: auto; gap: 4px; }
+  .tab { height: 40px; padding: 0 16px; border-radius: 999px; font-weight: 540; font-size: 0.97rem; transition: background 0.3s; }
+  .tab:hover, .tab[aria-expanded='true'] { background: color-mix(in srgb, var(--fg) 11%, transparent); }
+  .tab.on { box-shadow: inset 0 -2px 0 -0px transparent; font-weight: 660; }
+  .cta { display: none; height: 40px; align-items: center; padding: 0 20px; border-radius: 999px; background: var(--fg); color: var(--bg); text-decoration: none; font-weight: 600; font-size: 0.97rem; transition: background 0.3s, color 0.3s; }
+  .cta:hover { background: var(--gold-lit); color: var(--ink); }
+  .burger { margin-left: auto; width: 44px; height: 44px; position: relative; border-radius: 50%; }
+  .burger i { position: absolute; left: 11px; right: 11px; height: 3px; border-radius: 3px; background: currentColor; transition: transform 0.45s var(--ease), top 0.45s var(--ease); }
+  .burger i:nth-of-type(1) { top: 16px; } .burger i:nth-of-type(2) { top: 25px; }
+  .burger[aria-expanded='true'] i:nth-of-type(1) { top: 20.5px; transform: rotate(45deg); }
+  .burger[aria-expanded='true'] i:nth-of-type(2) { top: 20.5px; transform: rotate(-45deg); }
+
+  .panel { display: none; }
+  .mobile { position: fixed; inset: 0; z-index: -1; background: var(--ink); color: var(--fg); padding: 104px 24px 32px; overflow-y: auto; }
+  .mobile details { border-bottom: 1px solid var(--line); }
+  .mobile summary { list-style: none; display: flex; align-items: center; justify-content: space-between; font-size: var(--t-5); font-weight: 540; letter-spacing: -0.04em; font-variation-settings: 'wdth' 114; padding: 14px 0; cursor: pointer; }
+  .mobile summary::-webkit-details-marker { display: none; }
+  .mobile summary .node { color: var(--steel); transition: border-width 0.3s, color 0.3s; }
+  .mobile details[open] summary .node { color: var(--gold-lit); border-width: 8px; }
+  .mobile li a { display: block; padding: 11px 0; text-decoration: none; color: var(--fg-2); font-size: var(--t-1); }
+  .mobile ul { padding-bottom: 18px; }
+  .mobile .btn { margin-top: 32px; }
+
+  @media (min-width: 1024px) {
+    .top { display: flex; } .cta { display: inline-flex; } .burger { display: none; }
+    .panel { display: block; max-width: calc(var(--max) - 32px); margin: 8px auto 0; }
+    .sheet {
+      display: grid; grid-template-columns: 4fr 8fr; gap: 48px; padding: 36px; border-radius: 28px;
+      background: color-mix(in srgb, var(--bg) 84%, transparent); border: 1px solid var(--line);
+      -webkit-backdrop-filter: blur(30px) saturate(1.6); backdrop-filter: blur(30px) saturate(1.6);
+      box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.5);
+      animation: drop 0.5s var(--ease);
+    }
+    .sheet[hidden] { display: none; }
+    @keyframes drop { from { opacity: 0; transform: translateY(-14px); clip-path: inset(0 0 60% 0 round 28px); } to { clip-path: inset(0 0 0 0 round 28px); } }
+    .intro { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 24px; }
+    .intro p { max-width: 15em; }
+    .sheet ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+    .sheet li a { display: flex; gap: 14px; padding: 13px 0; text-decoration: none; }
+    .sheet .node { margin-top: 4px; color: var(--steel); transition: border-width 0.35s var(--ease), color 0.3s; }
+    .sheet a:hover .node, .sheet a[aria-current] .node { color: var(--gold); border-width: 8px; }
+    .sheet b { display: block; font-weight: 620; }
+    .sheet small { font-size: var(--t-00); color: var(--fg-2); }
+  }
+</style>

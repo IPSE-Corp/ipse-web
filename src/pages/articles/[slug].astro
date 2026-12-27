@@ -1,0 +1,19 @@
+---
+import Article from '../../layouts/Article.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import { getCollection, render } from 'astro:content';
+import { img } from '../../data/images';
+export async function getStaticPaths() {
+  const all = (await getCollection('posts', (p) => p.data.section === 'articles' && p.data.full)).sort((a, b) => a.data.order - b.data.order);
+  return all.map((p, i) => ({ params: { slug: p.id }, props: { p, n: all[(i + 1) % all.length] } }));
+}
+const { p, n } = Astro.props;
+const { Content, headings } = await render(p);
+const lines = (() => { const [a, b] = p.data.title.split(': '); if (b) return [a, b]; const w = a.split(' '); if (w.length < 3) return w.length === 2 ? w : [a]; const h = Math.ceil(w.length / 2); return [w.slice(0, h).join(' '), w.slice(h).join(' ')]; })();
+const video = p.data.video;
+---
+<Article title={p.data.title} description={p.data.excerpt} lines={lines} compact crop="run" metal="silver" group="Insights" current="/articles/" headings={headings} next={{ label: n.data.title.split(': ')[0], href: `/articles/${n.id}/`, text: 'Next' }}>
+  <Fragment slot="hero">{p.data.author && <p>By {p.data.author}</p>}</Fragment>
+  {video && <VideoCard id={video} title={p.data.title} />}
+  <Content />
+</Article>

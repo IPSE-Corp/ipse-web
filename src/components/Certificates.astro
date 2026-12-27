@@ -1,0 +1,33 @@
+---
+import Guilloche from './Guilloche.astro';
+import Logo from './Logo.astro';
+const c = [
+  { k: 'ipos', code: 'IPOS', name: 'Intellectual Property Ownership Shares', href: '/ip-securities-types/intellectual-property-ownership-shares-ipos/', t: 'Invented by Marc Deschenaux, an innovative financial instrument in the realm of intellectual property investment: co-ownership in IP assets with the benefits of pass-through securities.' },
+  { k: 'ipls', code: 'IPLS', name: 'Intellectual Property Licensing Shares', href: '/ip-securities-types/intellectual-property-licensing-shares-ipls/', t: 'A unique blend of licensing assignment and pass-through elements, creating a bridge between Intellectual Property Issuers and Investors.' },
+  { k: 'ipas', code: 'IPAS', name: 'Intellectual Property Assignment Shares', href: '/ip-securities-types/intellectual-property-assignment-shares-ipas/', t: 'Bridging investors with intellectual property: an assignment of a portion of the IP’s future royalties, structured as a security.' },
+] as const;
+---
+<section class="ct">
+  <div class="wrap">
+    {c.map((x) => (
+      <a class={x.k} href={x.href} data-reveal>
+        <span class="paper"><Guilloche kind={x.k} class="big" /><Guilloche kind={x.k} class="sm" /><Logo variant="head" /><strong class="display">{x.code}</strong></span>
+        <b class="t2">{x.name}</b><span class="d">{x.t}</span><span class="link">{x.code} in detail</span>
+      </a>
+    ))}
+  </div>
+</section>
+<style>
+  .ct { background: var(--paper); padding-block: calc(var(--u) * 8) calc(var(--u) * 10); }
+  .wrap { display: grid; gap: 56px var(--gap); }
+  a { text-decoration: none; display: grid; gap: 14px; align-content: start; justify-items: start; --c: var(--gold); }
+  .ipls { --c: #5f86a8; } .ipas { --c: #6d7a83; }
+  .paper { position: relative; overflow: hidden; width: 100%; aspect-ratio: 1.294; border-radius: 6px; background: linear-gradient(135deg, #fff, color-mix(in srgb, var(--c) 13%, #fff)); box-shadow: inset 0 0 0 10px color-mix(in srgb, var(--c) 18%, #fff), inset 0 0 0 11.5px var(--c), 0 30px 50px -34px rgb(11 23 31 / 0.55); margin-bottom: 10px; --logo-g: var(--c); }
+  .paper :global(.guilloche) { position: absolute; color: var(--c); transition: rotate 2.4s var(--ease); }
+  .paper :global(.big) { width: 96%; right: -34%; top: -26%; } .paper :global(.sm) { width: 46%; left: -9%; bottom: -30%; }
+  a:hover :global(.big) { rotate: 24deg; } a:hover :global(.sm) { rotate: -36deg; }
+  .paper :global(.logo) { position: absolute; width: 30px; left: 32px; top: 32px; }
+  strong { position: absolute; left: 28px; bottom: 26px; font-size: clamp(3rem, 5.4vw, 6rem); }
+  b { font-weight: 560; max-width: 14em; } .d { color: var(--fg-2); }
+  @media (min-width: 900px) { .wrap { grid-template-columns: repeat(3, 1fr); } }
+</style>

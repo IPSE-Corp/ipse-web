@@ -1,0 +1,9 @@
+---
+import Article from '../layouts/Article.astro';
+import { getEntry, render } from 'astro:content';
+const e = (await getEntry('pages', 'disclaimer'))!;
+const { Content, headings } = await render(e);
+---
+<Article title="Disclaimer" lines={['Disclaimer']} compact crop="run" metal="silver" group="Investors" headings={headings}>
+  <Content />
+</Article>

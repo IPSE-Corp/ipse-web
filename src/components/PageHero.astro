@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+interface Props { lines: string[]; lede?: string; image?: ImageMetadata; crop?: 'key' | 'weave' | 'nodes' | 'run' | 'head'; metal?: 'gold' | 'silver'; compact?: boolean; pos?: string; extra?: string }
+const { lines, lede, image, crop = 'weave', metal = 'gold', compact = false, pos = '50% 50%', extra = '' } = Astro.props;
+const long = Math.max(...lines.map((l, i) => l.length + i * 1.2));
+const size = long > 20 ? 't5' : long > 15 || lines.length > 3 ? 't6' : 't7';
+/* on phones the longest line sets the size, so nothing is ever cut off */
+const fit = `min(3.2rem, ${(88 / (long * 0.61)).toFixed(2)}vw)`;
+---
+<section class:list={['ph', metal, { photo: image, compact }]} data-tone={image ? 'night' : 'day'} data-tone-section>
+  {image && <div class="bg"><Image src={image} alt="" widths={[900, 1600, 2600]} sizes="100vw" loading="eager" fetchpriority="high" data-parallax="6" style={`object-position:${pos}`} /></div>}
+  <div class="rail" aria-hidden="true" data-herorail style={`--m:url(/brand/mask-${crop}.svg);--e:url(/brand/edge-${crop}.svg)`}><i class="body"></i><i class="edge"></i></div>
+  <div class="grid">
+    <h1 class={`display ${size}`} style={`--fit:${fit}`}>{lines.map((l) => <span class="step">{l}</span>)}</h1>
+    {(lede || extra || Astro.slots.has('default')) && <div class="lede glass" data-tone={image ? 'night' : undefined}>{lede && <p class="t1">{lede}</p>}{extra && <Fragment set:html={extra} />}<slot /></div>}
+  </div>
+</section>
+<style>
+  .ph { position: relative; isolation: isolate; overflow: clip; background: linear-gradient(120deg, var(--day-2), #d4dce1); color: var(--fg); min-height: 62vh; display: flex; align-items: flex-end; }
+  .ph.photo { min-height: 84vh; background: var(--ink); color: #fff; }
+  .ph.compact { min-height: 46vh; }
+  .bg { position: absolute; inset: -7% 0; z-index: -3; } .bg :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .photo::before { content: ''; position: absolute; inset: 0; z-index: -2; background: linear-gradient(rgb(11 23 31 / 0.5), rgb(11 23 31 / 0.12) 35%, rgb(11 23 31 / 0.72)); }
+  .rail { position: absolute; z-index: -1; right: -14%; top: 88px; width: 112%; height: 60%; }
+  .rail i { position: absolute; inset: 0; }
+  .body { -webkit-mask: var(--m) 100% 0 / contain no-repeat; mask: var(--m) 100% 0 / contain no-repeat; background: linear-gradient(115deg, #dcae48, var(--gold) 60%, #a87c1f); }
+  .silver .body { background: linear-gradient(115deg, #aeb9c1, #87929a); }
+  .edge { background: var(--e) 100% 0 / contain no-repeat; opacity: 0; }
+  .photo .body { -webkit-backdrop-filter: blur(14px) brightness(1.5) saturate(1.5); backdrop-filter: blur(14px) brightness(1.5) saturate(1.5); background: linear-gradient(115deg, rgb(255 214 120 / 0.6), rgb(202 154 50 / 0.42) 55%, rgb(202 154 50 / 0.3)); }
+  .photo.silver .body { background: linear-gradient(115deg, rgb(240 248 255 / 0.4), rgb(190 208 222 / 0.2) 60%, rgb(190 208 222 / 0.14)); }
+  .photo .edge { opacity: 0.6; }
+  .grid { padding-block: calc(var(--u) * 16) calc(var(--u) * 6); row-gap: 28px; }
+  .photo h1 { text-shadow: 0 2px 34px rgb(11 23 31 / 0.5); }
+  @media (max-width: 899px) { h1 { font-size: var(--fit); } }
+  .lede { display: grid; gap: 22px; justify-items: start; padding: 22px 24px; border-radius: 22px; color: var(--fg); }
+  .lede .btn { --b: #fff; } .lede :global(.btn.ghost) { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent); }
+  @media (min-width: 900px) {
+    .rail { width: 62%; right: -4%; top: 92px; height: calc(100% - 116px); }
+    h1 { grid-column: 1 / span 9; }
+    .lede { grid-column: 8 / -1; padding: 26px 30px; }
+    .grid { align-items: end; padding-block: calc(var(--u) * 14) calc(var(--u) * 5); }
+    .compact h1 { grid-column: 1 / span 8; } 
+  }
+</style>

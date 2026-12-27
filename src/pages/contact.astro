@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Subnav from '../components/Subnav.astro';
+import Form from '../components/Form.astro';
+import { Image } from 'astro:assets';
+import { offices, site } from '../data/site';
+import { img } from '../data/images';
+const pic: Record<string, string> = { 'new-york': 'photo/brooklyn-bridge', 'los-angeles-office': 'photo/los-angeles', geneva: 'art/geneva' };
+---
+<Base title="Contact" tone="paper" headerTone="night" description="Wall Street headquarters, Los Angeles and Geneva branch offices.">
+  <PageHero lines={['Contact']} image={img('photo/manhattan-harbor')} crop="nodes" metal="silver" lede="Three offices, on Wall Street, in Los Angeles and in Geneva." />
+  <Subnav group="Company" />
+  <section class="o"><div class="wrap"><ul>
+    {offices.map((o) => (
+      <li data-reveal><div class="im"><Image src={img(pic[o.id])} alt={o.city} widths={[500, 1000]} sizes="(min-width: 900px) 33vw, 100vw" /><span class="glass tm data" data-tz={o.tz}><b>--:--</b> {o.city}</span></div>
+        <h2 class="t2">{o.name}</h2><address>{o.lines.map((l) => <span>{l}</span>)}<a href={`tel:${o.phone.replace(/\s/g, '')}`}>{o.phone}</a>{o.fax && <span>Facsimile {o.fax}</span>}<a href={`mailto:${site.email}`}>{site.email}</a></address></li>
+    ))}
+  </ul></div></section>
+  <section class="f" id="form"><div class="grid"><h2 class="display t5">Write to us</h2><div><Form kind="contact" /></div></div></section>
+</Base>
+<style>
+  .o { background: var(--paper); padding-block: calc(var(--u) * 7) calc(var(--u) * 9); } ul { display: grid; gap: 48px var(--gap); }
+  .im { position: relative; overflow: hidden; border-radius: 16px; aspect-ratio: 4 / 3; margin-bottom: 18px; } .im :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .tm { position: absolute; left: 14px; bottom: 14px; padding: 8px 16px; border-radius: 99px; background-color: rgb(255 255 255 / 0.62); font-size: 1.1rem; }
+  h2 { font-weight: 560; } address { font-style: normal; display: grid; margin-top: 10px; color: var(--fg-2); justify-items: start; } address a { color: var(--ink); font-weight: 560; text-decoration: none; padding-block: 3px; } address a:hover { color: var(--accent); }
+  .f { background: var(--day); padding-block: calc(var(--u) * 9) calc(var(--u) * 11); } .f h2 { margin-bottom: 32px; }
+  @media (min-width: 900px) { ul { grid-template-columns: repeat(3, 1fr); } .f h2 { grid-column: 1 / span 5; } .f h2 + div { grid-column: 6 / -1; } }
+</style>
+<script>
+  const t = () => document.querySelectorAll<HTMLElement>('[data-tz]').forEach((e) => (e.querySelector('b')!.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: e.dataset.tz })));
+  t(); setInterval(t, 15000);
+</script>

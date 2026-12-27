@@ -1,0 +1,20 @@
+---
+import Article from '../../layouts/Article.astro';
+import { getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import { img } from '../../data/images';
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'gene-massey' }, props: { name: 'Gene Massey', role: 'Chief Public Relations', li: 'https://www.linkedin.com/in/genemassey/', next: { label: 'Directors', href: '/directors/' } } },
+    { params: { slug: 'aston-messiqa' }, props: { name: 'Aston Messiqa', role: 'Partner', li: 'https://www.linkedin.com/in/aston-messiqua-5b924b1ba/', next: { label: 'Partners', href: '/partners/' } } },
+  ];
+}
+const { name, role, li, next } = Astro.props as any;
+const { slug } = Astro.params;
+const { Content } = await render((await getEntry('pages', slug!))!);
+---
+<Article title={name} lines={name.split(' ')} lede={role} crop="key" compact group="Company" current={slug === 'gene-massey' ? '/directors/' : '/partners/'} next={next}>
+  <Content />
+  <p><a href={li} target="_blank" rel="noopener">LinkedIn</a></p>
+  <Image slot="aside" src={img(`people/${slug}`)} alt={`Portrait of ${name}`} width={640} style="border-radius:16px;width:100%" />
+</Article>

@@ -1,0 +1,48 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import LogoDefs from '../components/LogoDefs.astro';
+import { site } from '../data/site';
+interface Props { title?: string; description?: string; tone?: string; headerTone?: string; image?: string }
+const { title, description = site.description, tone = 'day', headerTone = tone } = Astro.props;
+const full = title ? `${title} | IPSE` : 'IPSE | Intellectual Property Securities Corporation';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const org = {
+  '@context': 'https://schema.org', '@type': 'Corporation', name: site.name, alternateName: 'IPSE', url: new URL(import.meta.env.BASE_URL, Astro.site).href, email: site.email,
+  foundingDate: '2014-12-22', address: { '@type': 'PostalAddress', streetAddress: '30 Wall Street, 8th floor', addressLocality: 'New York', addressRegion: 'NY', postalCode: '10005', addressCountry: 'US' },
+  sameAs: [site.linkedin, site.youtube],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0b171f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="IPSE" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(`${import.meta.env.BASE_URL.replace(/\/+$/, '')}/og.jpg`, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    <script is:inline>document.documentElement.classList.add('js'); if (new URLSearchParams(location.search).has('grid')) document.documentElement.classList.add('show-grid');</script>
+    <slot name="head" />
+  </head>
+  <body data-tone={tone}>
+    <a class="skip" href="#main">Skip to content</a>
+    <LogoDefs />
+    <Header tone={headerTone} />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>import '../scripts/main';</script>
+  </body>
+</html>

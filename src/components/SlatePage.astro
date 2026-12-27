@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import Subnav from './Subnav.astro';
+import NextUp from './NextUp.astro';
+import { Image } from 'astro:assets';
+import { img } from '../data/images';
+const { list, title, lines, lede, image, unit, next } = Astro.props;
+---
+<Base title={title} tone="night" headerTone="night" description={lede}>
+  <PageHero lines={lines} image={image} crop="weave" lede={lede} pos="30% 50%" />
+  <section class="sl" data-tone="night" data-tone-section><div class="wrap"><ul>
+    {list.map((t: any) => (
+      <li id={t.id} data-reveal>
+        <div class="im"><Image src={img(`slate/${t.id}`)} alt={`${t.title} title art`} widths={[420, 720]} sizes="(min-width: 900px) 33vw, 100vw" loading="lazy" /></div>
+        <h2 class="t2">{t.title}</h2><p class="m data"><span>{t.genre}</span><span>{unit} {t.meta}</span></p><p class="d">{t.synopsis}</p>
+      </li>
+    ))}
+  </ul></div></section>
+  <NextUp {...next} />
+</Base>
+<style>
+  .sl { background: #090f13; color: var(--fg); padding-block: calc(var(--u) * 8) calc(var(--u) * 12); }
+  ul { display: grid; gap: 52px var(--gap); }
+  li { scroll-margin-top: 110px; } li:target .im { outline: 3px solid var(--gold-lit); outline-offset: 5px; }
+  .im { aspect-ratio: 1.6; border-radius: 10px; overflow: hidden; background: #000; display: grid; place-items: center; } .im :global(img) { width: 100%; height: 100%; object-fit: contain; transition: scale 1s var(--ease); } li:hover .im :global(img) { scale: 1.04; }
+  h2 { margin-top: 18px; font-weight: 580; } .m { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0 10px; margin-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 1.1rem; color: var(--gold-lit); } .d { color: var(--fg-2); }
+  @media (min-width: 700px) { ul { grid-template-columns: 1fr 1fr; } } @media (min-width: 1100px) { ul { grid-template-columns: repeat(3, 1fr); row-gap: 72px; } }
+</style>

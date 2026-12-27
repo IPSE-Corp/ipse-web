@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Subnav from '../components/Subnav.astro';
+import NextUp from '../components/NextUp.astro';
+import VideoCard from '../components/VideoCard.astro';
+import { videos } from '../data/videos';
+const groups = [...new Set(videos.map((v) => v.group))];
+---
+<Base title="Videos" tone="day" headerTone="night" description="Corporate presentations, business model, securitization explained, and talks by Marc Deschenaux.">
+  <section class="v" data-tone="night" data-tone-section>
+    <div class="grid hd"><h1 class="display t7"><span class="step">Watch</span><span class="step">IPSE</span></h1><div class="f"><VideoCard id="AI7ge8rBvpg" title="IPSE Corporate Video" big /></div></div>
+    <div class="wrap">{groups.map((g) => <div class="g"><h2 class="t3">{g}</h2><ul>{videos.filter((v) => v.group === g && v.id !== 'AI7ge8rBvpg').map((v) => <li data-reveal><VideoCard id={v.id} title={v.title} note={v.note} /></li>)}</ul></div>)}</div>
+  </section>
+  <NextUp label="FAQ" href="/faq/" />
+</Base>
+<style>
+  .v { background: radial-gradient(90% 60% at 80% 0, #1f3b4d, transparent), var(--ink); color: var(--fg); padding-block: calc(var(--u) * 14) calc(var(--u) * 11); }
+  .hd { row-gap: 32px; align-items: end; } .g { padding-top: calc(var(--u) * 7); } h2 { padding-bottom: 14px; margin-bottom: 28px; border-bottom: 7px double var(--gold); }
+  ul { display: grid; gap: 36px var(--gap); }
+  @media (min-width: 700px) { ul { grid-template-columns: 1fr 1fr; } } @media (min-width: 1100px) { h1 { grid-column: 1 / span 4; } .f { grid-column: 5 / -1; } ul { grid-template-columns: repeat(3, 1fr); } }
+</style>

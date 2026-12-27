@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Subnav from '../components/Subnav.astro';
+import NextUp from '../components/NextUp.astro';
+import Securitizor from '../components/home/Securitizor.astro';
+import { img } from '../data/images';
+const cats = [
+  ['Movies & films', ['Feature films', 'Documentaries', 'TV series', 'Animation']],
+  ['Music & sound', ['Songs & compositions', 'Master recordings', 'Publishing rights', 'Soundtracks']],
+  ['Technologies', ['Patents', 'Software', 'AI & algorithms', 'Innovations']],
+  ['Other IP assets', ['Literary works', 'Brands & trademarks', 'Designs', 'Trade secrets']],
+] as const;
+const engine = [
+  ['Contract engine', 'Standardized IP contracts. Revenue and royalty agreements.'],
+  ['Due diligence & valuation', 'IP evaluation, legal, market. Cash flow projections.'],
+  ['Securitization structure', 'Direct IP securitization, no SPV. IPS creation: IPOS, IPLS, IPAS.'],
+  ['Cash flow management', 'Royalty collection. Distribution and reporting.'],
+  ['Compliance & disclosure', 'SEC Reg D 506(c). Accredited investors only.'],
+];
+const feats = [
+  { id: 'data-entry', t: 'Intellectual Property Data Entry', p: ['Producers, inventors, and creators securely enter, track, and manage all data related to their intellectual property, whether it’s an existing movie, patent, game, musical album, or even a project still in its conceptual stage.', 'Creators can input detailed information about the asset, including ownership details, developmental stages, and other critical data. By entering IP data into the system, creators have an official, time-stamped record.'], href: 'https://securitizor.com/information/ip_data_entry/' },
+  { id: 'valuation', t: 'Intellectual Property Valuation', p: ['Valuation and securitization of a diverse array of intellectual property assets, including patents, trademarks, copyrights, movies, music, software, and technological innovations.', 'The valuation considers factors such as potential revenue streams, market demand, and legal protections.'], href: 'https://securitizor.com/information/intellectual-property-valuation/' },
+  { id: 'syndication', t: 'Intellectual Property Syndication', p: ['After an IP asset undergoes valuation, it is transformed into a financial instrument, an Intellectual Property Security (IPS), which represents ownership or a claim on the asset’s future income.', 'Securitizor then organizes a syndicate of investors interested in funding the IPS.'], href: 'https://securitizor.com/information/ip_syndication/' },
+];
+const who = [['IP owners', 'Unlock value. Retain control. Get funded.'], ['Investors', 'New asset class. Diversified. Transparent.'], ['Collecting societies', 'Efficient collection. More licenses.'], ['Market', 'Liquidity. Price discovery. Global access.']];
+---
+<Base title="Securitizor" tone="day" headerTone="night" description="Securitizor: contract-driven securitization of intellectual property. Rights management, attribution, valuation, subscription and royalties on one platform.">
+  <PageHero lines={['Transforming', 'creativity into', 'investable securities']} image={img('photo/circuit')} crop="weave" lede="Direct IP securitization. No SPV. The IP owner remains in control.">
+    <div class="actions"><a class="btn gold-fill" href="/contact/?subject=ip-owner">Bring your IP</a><a class="btn ghost" href="/contact/?subject=subscription">Subscribe as an investor</a></div>
+  </PageHero>
+  <Subnav group="Securitizor" />
+
+  <section class="map" aria-labelledby="map"><div class="grid">
+    <h2 id="map" class="t4">From creation to capital market</h2>
+    <div class="flow">
+      <div class="col"><h3>Intellectual property</h3>{cats.map(([t, l]) => <div class="cell g"><b>{t}</b><span>{l.join(', ')}</span></div>)}</div>
+      <div class="col mid"><h3>Securitizor engine</h3>{engine.map(([t, p]) => <div class="cell m"><b>{t}</b><span>{p}</span></div>)}</div>
+      <div class="col"><h3>Securities issued</h3>
+        <div class="cell s"><b>IPOS</b><span>Intellectual Property Ownership Shares</span></div><div class="cell s"><b>IPLS</b><span>Intellectual Property Licensing Shares</span></div><div class="cell s"><b>IPAS</b><span>Intellectual Property Assignment Shares</span></div>
+        <div class="cell s"><b>Accredited investors</b><span>Institutional, family offices, high-net-worth individuals</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <Securitizor />
+
+  <section class="fe"><div class="grid">
+    {feats.map((f) => <article id={f.id} data-reveal><h2 class="t3">{f.t}</h2><div>{f.p.map((x) => <p>{x}</p>)}<a class="link" href={f.href} target="_blank" rel="noopener">Read on securitizor.com</a></div></article>)}
+  </div></section>
+
+  <section class="wh" data-tone="night" data-tone-section><div class="grid">
+    <h2 class="display t6">What each side gets</h2>
+    {who.map(([t, p]) => <div data-reveal><h3 class="t2">{t}</h3><ul>{p.split('. ').map((x) => <li><span class="node"></span>{x.replace('.', '')}</li>)}</ul></div>)}
+    <p class="small muted n">Trading is not yet open on Securitizor. Interface previews on this page show how the platform is organized and use IPSE’s own project names; they are not an offer.</p>
+  </div></section>
+  <NextUp label="IP securities types" href="/ip-securities-types/" />
+</Base>
+<style>
+  .map { background: var(--paper); padding-block: calc(var(--u) * 9); }
+  .flow { margin-top: 40px; display: grid; gap: 40px; }
+  .col { display: grid; align-content: start; gap: 10px; }
+  h3 { font-size: var(--t-1); padding-bottom: 10px; }
+  .cell { padding: 16px 18px; border-radius: 12px; display: grid; gap: 3px; background: var(--day); position: relative; } .cell span { color: var(--fg-2); font-size: 0.97rem; line-height: 1.4; }
+  .g { box-shadow: inset 5px 0 0 -0px var(--gold); } .s { box-shadow: inset 5px 0 0 var(--steel); }
+  .m { background: linear-gradient(100deg, rgb(202 154 50 / 0.24), rgb(128 130 133 / 0.24)); }
+  .fe { background: linear-gradient(var(--day), var(--paper)); padding-bottom: calc(var(--u) * 10); }
+  article { padding-block: 36px; border-top: 1px solid var(--line); display: grid; gap: 20px; scroll-margin-top: 110px; } article p { margin-bottom: 16px; max-width: 42rem; }
+  .wh { background: var(--ink); color: var(--fg); padding-block: calc(var(--u) * 10); } .wh h2 { margin-bottom: 32px; } .wh .grid > div { border-top: 7px double var(--gold); padding: 18px 0 32px; } .wh .grid > div:nth-of-type(even) { border-color: var(--steel); }
+  .wh li { display: flex; gap: 12px; align-items: center; padding: 7px 0; color: var(--fg-2); } .wh ul { margin-top: 12px; } .wh .node { color: var(--steel); } .n { margin-top: 24px; max-width: 70ch; }
+  @media (min-width: 900px) {
+    .flow { grid-template-columns: 1fr 1.25fr 1fr; gap: 76px; }
+    .col { grid-template-rows: auto; } .col.mid { position: relative; }
+    .col.mid::before, .col.mid::after { content: ''; position: absolute; top: calc(50% + 10px); width: 50px; height: 14px; border-block: 4.5px solid var(--gold); } .col.mid::before { left: -63px; } .col.mid::after { right: -63px; border-color: var(--steel); }
+    article { grid-template-columns: 5fr 7fr; gap: var(--gap); } .wh .grid > div { grid-column: span 3; }
+  }
+</style>
+<script>
+  import { securitizor } from '../scripts/home';
+  securitizor();
+</script>

@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Subnav from '../components/Subnav.astro';
+import NextUp from '../components/NextUp.astro';
+import { Image } from 'astro:assets';
+import { patents } from '../data/patents';
+import { img } from '../data/images';
+const groups = [['Issued', 'Issued patents'], ['Licensed', 'IPSE is licensed on an issued patent'], ['Filed', 'Patent applications']];
+---
+<Base title="Patents" tone="paper" headerTone="night" description="US 12,548,078 B2, US 12,505,486 B2 and three provisional applications.">
+  <PageHero lines={['Patented,', 'end to end']} image={img('photo/blueprint')} crop="nodes" metal="silver" lede="One issued patent, one licensed patent and three applications on file, all by inventor Marc R. Deschenaux." />
+  <Subnav group="Securitizor" />
+  <section class="p"><div class="wrap">
+    {groups.map(([k, t]) => <>
+      <h2 class="t3">{t}</h2>
+      {patents.filter((x) => x.status === k).map((x) => (
+        <article id={x.id} data-reveal>
+          <div class="n"><p class="display num">{x.digits}</p><h3 class="t2">{x.title}</h3>
+            <dl>{x.status !== 'Filed' && <div><dt>Patent No.</dt><dd>{x.number}</dd></div>}<div><dt>Application No.</dt><dd>{x.application}</dd></div>{x.kind && <div><dt>Application type</dt><dd>{x.kind}</dd></div>}{x.date && <div><dt>{x.date.split(' ').slice(0, 2).join(' ')}</dt><dd>{x.date.split(' ')[2]}</dd></div>}<div><dt>{x.party.split(':')[0]}</dt><dd>{x.party.split(':')[1]}</dd></div></dl>
+            {x.url && <a class="link" href={x.url} target="_blank" rel="noopener">Read the full patent</a>}
+          </div>
+          {x.image && <button type="button" class="fg" data-zoom><Image src={img(`art/${x.image}`)} alt={`Diagram for ${x.short ?? x.title}`} widths={[600, 1000, 1600]} sizes="(min-width: 900px) 46vw, 100vw" /><span class="small">Enlarge diagram</span></button>}
+        </article>
+      ))}
+    </>)}
+  </div></section>
+  <NextUp label="Securitizor" href="/securitizor/" />
+</Base>
+<dialog class="zm" data-zd><button type="button" class="btn">Close</button><div data-lenis-prevent></div></dialog>
+<style>
+  .p { background: var(--paper); padding-block: calc(var(--u) * 7) calc(var(--u) * 11); } h2 { padding-top: calc(var(--u) * 4); font-weight: 560; }
+  article { padding-block: 32px 48px; margin-top: 18px; border-top: 7px double var(--gold); display: grid; gap: 32px; scroll-margin-top: 110px; }
+  .num { font-size: clamp(2.9rem, 7.6vw, 7.6rem); color: var(--gold); line-height: 1; margin-left: -0.04em; } article h3 { margin-top: 14px; max-width: 24em; }
+  dl { margin: 24px 0; } dl div { display: grid; grid-template-columns: 10em 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); } dt { color: var(--fg-2); } dd { font-weight: 560; }
+  .fg { align-self: start; text-align: left; display: grid; gap: 10px; } .fg :global(img) { width: 100%; border-radius: 12px; border: 1px solid var(--line); transition: scale 0.8s var(--ease); } .fg:hover :global(img) { scale: 1.015; }
+  .zm { width: 100vw; height: 100vh; max-width: none; max-height: none; border: 0; padding: 0; background: #0b171f; } .zm .btn { position: fixed; right: 20px; top: 20px; z-index: 2; --b: #fff; --bt: var(--ink); } .zm div { width: 100%; height: 100%; overflow: auto; display: grid; place-items: center; } .zm :global(img) { max-width: none; width: max(96vw, 1300px); }
+  @media (min-width: 900px) { article { grid-template-columns: 1fr 1fr; gap: 48px; } article:not(:has(.fg)) { grid-template-columns: 1fr; } }
+</style>
+<script>
+  const d = document.querySelector<HTMLDialogElement>('[data-zd]')!, box = d.querySelector('div')!; const l = () => (window as any).__lenis;
+  document.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => { const s = b.querySelector('img')!; const i = new Image(); i.src = s.srcset.split(',').pop()!.trim().split(' ')[0] || s.src; i.alt = s.alt; box.replaceChildren(i); l()?.stop(); d.showModal(); }));
+  d.querySelector('button')!.addEventListener('click', () => d.close()); d.addEventListener('close', () => l()?.start());
+</script>

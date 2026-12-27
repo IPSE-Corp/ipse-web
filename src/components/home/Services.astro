@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import movie from '../../assets/photo/reels.jpg';
+import music from '../../assets/photo/stage.jpg';
+import patent from '../../assets/photo/circuit.jpg';
+const s = [
+  { t: 'Movie', href: '/services/movie-securitization/', img: movie, p: 'A new source of capital for the entertainment industry, transforming intellectual property rights into negotiable securities.' },
+  { t: 'Music', href: '/services/music-securitization/', img: music, p: 'Securitization of new music IP rights and those already existing, so artists can finalize projects and broaden their creativity.' },
+  { t: 'Patent', href: '/services/patent-securitization/', img: patent, p: 'The securitization and management of IP assets, with a focus on technological, scientific and medical research.' },
+];
+---
+<section class="sv" data-tone="night" data-tone-section data-chapter="Services">
+  <h2 class="sr">Services</h2>
+  <div class="row">
+    {s.map((x) => (
+      <a href={x.href}>
+        <Image src={x.img} alt="" widths={[700, 1200, 1800]} sizes="(min-width: 900px) 60vw, 100vw" />
+        <span class="c"><strong class="display t6">{x.t}</strong><b class="t2">Securitization</b><span class="p">{x.p}</span><span class="node"></span></span>
+      </a>
+    ))}
+  </div>
+</section>
+<style>
+  .sv { background: var(--ink); color: #fff; }
+  .row { display: flex; flex-direction: column; }
+  a { position: relative; overflow: hidden; min-height: 62vh; display: flex; align-items: flex-end; text-decoration: none; isolation: isolate; }
+  a :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: scale 1.6s var(--ease), filter 0.9s; filter: saturate(0.75) brightness(0.8); }
+  a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 30%, rgb(8 16 22 / 0.88)); }
+  .c { display: grid; padding: 32px var(--margin); }
+  .p { margin-top: 16px; max-width: 30rem; }
+  .c > .node { margin-top: 24px; width: 28px; height: 28px; border-width: 9px; color: var(--gold-lit); transition: border-width 0.5s var(--ease); }
+  @media (min-width: 900px) {
+    .row { flex-direction: row; height: 100vh; min-height: 640px; }
+    a { flex: 1; min-width: 0; min-height: 0; transition: flex-grow 1s var(--ease); border-right: 1px solid rgb(255 255 255 / 0.16); }
+    a:hover, a:focus-visible { flex-grow: 1.9; }
+    a:hover :global(img) { scale: 1.05; filter: saturate(1) brightness(1); } a:hover .c > .node { border-width: 3px; }
+    .c { padding: 48px 48px 48px 72px; width: 34vw; }
+  }
+</style>

@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Subnav from '../../components/Subnav.astro';
+import NextUp from '../../components/NextUp.astro';
+import BoardWalk from '../../components/BoardWalk.astro';
+import { movieColumns } from '../../data/sectors';
+import { img } from '../../data/images';
+---
+<Base title="Movie Project Market Sector" tone="paper" headerTone="night" description="Welcome to the IPSE Movie Project Market Sector for Intellectual Property Securities.">
+  <PageHero lines={['Movie Project', 'Market Sector']} image={img('photo/clapper')} crop="key" lede="Welcome to the IPSE Movie Project Market Sector for Intellectual Property Securities, a unique type of financial instrument." />
+  <Subnav group="Markets" />
+  <BoardWalk sector="movie-project" columns={movieColumns} intro="This market sector is specifically designed to finance new movies using Intellectual Property Securities (IPS), issued through the Initial Intellectual Property Rights Offering (IIPRO). Let’s examine each of the columns that make it up." />
+  <NextUp label="Film Market Sector" href="/ips-markets/film-market-sector/" metal="silver" />
+</Base>

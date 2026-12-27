@@ -1,0 +1,13 @@
+---
+import Article from '../../layouts/Article.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import { getEntry, render } from 'astro:content';
+import { img } from '../../data/images';
+const { Content, headings } = await render((await getEntry('pages', 'pitch'))!);
+---
+<Article title="Pitch: Invest in the Company Building a Market for Intellectual Property Securities" lines={['Building a market', 'for intellectual', 'property']} image={img('photo/towers')} crop="weave" group="Investors" headings={headings} next={{ label: 'Pitch card', href: '/invest/pitch-card/' }}>
+  <Fragment slot="hero"><div class="actions"><button type="button" class="btn gold-fill" data-video="7MfRP3Y_ytQ" data-title="IPSE Invest Pitch">Watch the video</button><a class="btn ghost" href="/invest/pitch-card/">Summary</a></div></Fragment>
+  <VideoCard id="7MfRP3Y_ytQ" title="IPSE Invest Pitch: Investing in the Future of Intellectual Property Securities" />
+  <Content />
+  <p class="small muted">Figures on this page are reported by management. <a href="/disclaimer/">Read the disclaimer</a> before relying on them.</p>
+</Article>

@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import Subnav from '../../components/Subnav.astro';
+import NextUp from '../../components/NextUp.astro';
+import Logo from '../../components/Logo.astro';
+const p = [
+  ['4 months', 'IPO ready within 4 months of receiving USD 25 Million financing for 10% equity.'],
+  ['USD 1.288B', 'USD 1.288 Billion in contracted pre-sales generating profit of 267 Million for IPSE.'],
+  ['NASDAQ', 'NASDAQ connectivity ready upon receiving USD 25 Million financing.'],
+  ['USD 3.5B to 5B', 'IPO appraised valuation by major investment banks of USD 3.5 Billion to 5 Billion.'],
+  ['USD 48B', 'In discussion with Special Interest Group about Bluetooth for a USD 48 Billion IPS issue generating USD 4 Billion in revenue for IPSE.'],
+  ['1973', 'First New security type to be listed on the U.S. securities markets since 1973, when the standardized options were first listed.'],
+  ['USD 11.4T', 'IP market is the largest market sector on the planet and 44% of United States GDP at USD 11.4 Trillion (2024).'],
+  ['USD 500M', 'Two major patents with combined value of USD 500 Million.'],
+  ['16 years', 'Patent protection of Direct Intellectual Property Securitization creates monopoly of this USD 11.4 Trillion industry for the next 16 years.'],
+  ['179 IPOs', 'Founded and invented by a non bar lawyer and investment banker who has successfully completed 179 IPOs.'],
+];
+---
+<Base title="Invest Pitch Card" tone="night" headerTone="night" description="Ten points on one page.">
+  <section class="pc" data-tone="night" data-tone-section>
+    <div class="bk" aria-hidden="true"><Logo variant="mark" /></div>
+    <div class="grid"><h1 class="display t7"><span class="step">Ten points,</span><span class="step">one card</span></h1></div>
+    <div class="wrap"><ol>{p.map(([n, t]) => <li class="glass" data-tone="night" data-reveal><b class="display">{n}</b><p>{t}</p></li>)}</ol>
+    <p class="small n glass" data-tone="night">As reported by management. The <a href="/invest/pitch/">full pitch</a> sets out the basis and conditions for each point. <a href="/disclaimer/">Disclaimer</a></p></div>
+  </section>
+  <Subnav group="Investors" />
+  <NextUp label="Business model" href="/models/" />
+</Base>
+<style>
+  .pc { position: relative; background: radial-gradient(80% 60% at 75% 10%, #264a5e, transparent), var(--ink); color: var(--fg); padding-block: calc(var(--u) * 13) calc(var(--u) * 9); overflow: clip; isolation: isolate; }
+  .bk { position: absolute; z-index: -1; height: 118%; top: -6%; left: -8vw; aspect-ratio: 3109 / 742; --logo-s: #3f5665; opacity: 0.92; } .bk :global(svg) { height: 100%; width: 100%; max-width: none; }
+  h1 { grid-column: 1 / -1; margin-bottom: 48px; text-shadow: 0 2px 40px rgb(11 23 31 / 0.6); } ol { display: grid; gap: 14px; }
+  li { padding: 24px 26px 26px; background-color: rgb(14 28 38 / 0.62) !important; } li b { font-size: var(--t-4); color: var(--gold-lit); display: block; margin-bottom: 14px; line-height: 1; white-space: nowrap; }
+  .n { margin-top: 16px; padding: 16px 24px; border-radius: 18px; background-color: rgb(14 28 38 / 0.7) !important; }
+  @media (min-width: 900px) { ol { grid-template-columns: repeat(12, 1fr); gap: 16px; } li { grid-column: span 4; } li:nth-child(4n + 1), li:nth-child(4n) { grid-column: span 5; } li:nth-child(4n + 2), li:nth-child(4n + 3) { grid-column: span 7; } }
+</style>

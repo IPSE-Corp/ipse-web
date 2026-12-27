@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Subnav from '../../components/Subnav.astro';
+import NextUp from '../../components/NextUp.astro';
+import Certificates from '../../components/Certificates.astro';
+import { Image } from 'astro:assets';
+import { img } from '../../data/images';
+const items = [
+  { t: 'IP Securities', href: '/products/ip-securities/', im: 'art/contract-signing', p: 'By investing in IP rights, investors become legitimate to have a percent relative to the IP assets concerned.' },
+  { t: 'Movie Securities', href: '/products/movie-securities/', im: 'art/record-player', p: 'A new source of capital to the entertainment industry by transforming intellectual property rights into negotiable securities.' },
+  { t: 'Music Securities', href: '/products/music-securities/', im: 'art/gold-discs', p: 'Investments on IP securities will also give to investors an entitlement of goodies linked to artistic, musical or cinematographic works.' },
+  { t: 'Cinema & Shows Tickets', im: 'art/fox-theatre', p: 'An entitlement linked to artistic, musical or cinematographic works in particular.' },
+  { t: 'Goodies', im: 'art/stage-costume', p: 'Works that can have a promotional aim or, due to their success, can generate derivative products intended to be sold to the public.' },
+];
+---
+<Base title="Products" tone="paper" headerTone="night" description="Intellectual Property Securities: ownership, licensing and assignment shares, movie securities and music securities.">
+  <PageHero lines={['Intellectual', 'Property', 'Securities']} image={img('photo/violins')} crop="weave" lede="An IPS can be considered as a fractional ownership of Intellectual Property, with a particular focus on Royalties payment right." />
+  <Subnav group="Securitizor" />
+  <section class="def"><div class="grid">
+    <blockquote class="t3">“A payment to an owner for the ongoing use of their asset or property, such as patents, copyrighted works, franchises, or natural resources.”</blockquote>
+    <div class="prose">
+      <p>That is how <a href="https://www.investopedia.com/terms/r/royalty.asp" target="_blank" rel="noopener">Investopedia defines a royalty</a>. The concept of a royalty payment is nothing new: they have been used in the music and film industries for decades now. Yet most people don’t consider yet that a royalty is actually a security.</p>
+      <p>Previously it has not been possible to trade these rights in their current form. IPSE enables the creation of an Intellectual Property Security representing that right, called an IPS. The IPS itself can then be traded on a stock exchange that accepts IPS.</p>
+      <p><a href="/intellectual-property-securities-explained/">Intellectual Property Security explanation</a></p>
+    </div>
+  </div></section>
+  <Certificates />
+  <section class="pr"><div class="wrap"><ul>
+    {items.map((x) => { const T = x.href ? 'a' : 'div'; return (
+      <li data-reveal><T href={x.href}><Image src={img(x.im)} alt="" widths={[500, 900]} sizes="(min-width: 900px) 40vw, 100vw" /><span><b class="t3">{x.t}</b><span class="muted">{x.p}</span>{x.href && <i class="node g"></i>}</span></T></li>
+    ); })}
+  </ul></div></section>
+  <NextUp label="Services" href="/services/" />
+</Base>
+<style>
+  .def { background: var(--paper); padding-top: calc(var(--u) * 9); } blockquote { font-weight: 480; }
+  .def .prose { margin-top: 32px; }
+  .pr { background: linear-gradient(var(--paper), var(--day)); padding-bottom: calc(var(--u) * 10); }
+  ul { display: grid; gap: 40px var(--gap); }
+  li > * { display: grid; gap: 18px; text-decoration: none; }
+  li :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; }
+  li b { display: block; font-weight: 540; margin-bottom: 6px; } li span span { display: block; } li .node { display: block; margin-top: 16px; width: 22px; height: 22px; border-width: 7px; transition: border-width 0.3s; } li a:hover .node { border-width: 11px; }
+  @media (min-width: 900px) { blockquote { grid-column: 1 / span 6; } .def .prose { grid-column: 8 / -1; margin: 0; } ul { grid-template-columns: repeat(6, 1fr); } li { grid-column: span 2; } li:nth-child(1), li:nth-child(2) { grid-column: span 3; } li:nth-child(3) { grid-column: 1 / span 2; } }
+</style>

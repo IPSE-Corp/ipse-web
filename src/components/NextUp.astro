@@ -1,0 +1,18 @@
+---
+interface Props { label: string; href: string; text?: string; metal?: 'gold' | 'silver' }
+const { label, href, text = 'Continue', metal = 'gold' } = Astro.props;
+---
+<a data-tone="day" class:list={['nx', metal]} href={href}>
+  <span class="wrap"><small>{text}</small><b class="display t6">{label}</b><i class="track" aria-hidden="true"><span class="node"></span></i></span>
+</a>
+<style>
+  .nx { display: block; background: var(--day); color: var(--ink); text-decoration: none; overflow: clip; }
+  .wrap { display: block; padding-block: calc(var(--u) * 7) calc(var(--u) * 6); }
+  small { display: block; font-size: var(--t-0); color: var(--fg-2); margin-bottom: 10px; }
+  b { display: block; }
+  .track { display: block; position: relative; margin-top: 36px; height: 28px; width: 34%; transition: width 1s var(--ease); }
+  .track::before { content: ''; position: absolute; left: calc(-1 * var(--margin) - 40px); right: 26px; top: 7px; height: 14px; border-block: 5px solid var(--gold); }
+  .node { position: absolute; right: 0; top: 0; width: 28px; height: 28px; border-width: 8px; color: var(--gold); transition: border-width 0.5s; }
+  .silver .track::before { border-color: var(--steel); } .silver .node { color: var(--steel); }
+  .nx:hover .track { width: 100%; } .nx:hover .node { border-width: 14px; }
+</style>

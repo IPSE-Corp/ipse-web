@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Subnav from '../components/Subnav.astro';
+import NextUp from '../components/NextUp.astro';
+import { existsSync } from 'node:fs';
+/* Put the PDFs in public/docs/ under these names and the list links to them automatically. */
+const d = [['Short summary', 'short-summary.pdf', 'PDF'], ['IPSE description', 'ipse-description.pdf', 'PDF'], ['Investor presentation', 'investor-presentation.pdf', 'PDF'], ['IP and financial strategies', 'ip-and-financial-strategies.pdf', 'PDF'], ['Direct or indirect securitization', 'direct-or-indirect-securitization.pdf', 'PDF, 24 pages'], ['IPSE financial modeling', 'financial-modeling.xlsx', 'Excel'], ['Use of proceeds', 'use-of-proceeds.xlsx', 'Excel']]
+  .map(([t, f, k]) => ({ t, k, has: existsSync(`public/docs/${f}`), href: existsSync(`public/docs/${f}`) ? `/docs/${f}` : `mailto:info@ipsecorp.com?subject=${encodeURIComponent('Document request: ' + t)}` }));
+---
+<Base title="Documentation" tone="paper" headerTone="day" description="Short summary, description, investor presentation and financial documents.">
+  <PageHero lines={['Documentation']} compact crop="key" lede="English versions." />
+  <Subnav group="Investors" />
+  <section class="d"><div class="wrap"><ul>{d.map((x) => <li data-reveal><a href={x.href}><b class="t3">{x.t}</b><span class="muted">{x.k}</span><span class="link">{x.has ? 'Download' : 'Request by email'}</span></a></li>)}</ul></div></section>
+  <NextUp label="Meetings" href="/meetings/" />
+</Base>
+<style>
+  .d { background: var(--paper); padding-block: calc(var(--u) * 6) calc(var(--u) * 11); }
+  a { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding 0.5s var(--ease); } b { font-weight: 540; }
+  @media (min-width: 900px) { a { grid-template-columns: 7fr 3fr 2fr; } a:hover { padding-left: 14px; } .link { justify-self: end; } }
+</style>

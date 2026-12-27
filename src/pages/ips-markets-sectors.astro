@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Subnav from '../components/Subnav.astro';
+import NextUp from '../components/NextUp.astro';
+import MarketBoard from '../components/MarketBoard.astro';
+import { sectors } from '../data/sectors';
+import { img } from '../data/images';
+const text: Record<string, string> = {
+  'movie-project': 'Specifically designed to finance new movies using Intellectual Property Securities, issued through the Initial Intellectual Property Rights Offering (IIPRO).',
+  film: 'Listing Intellectual Property Securities for films already made.',
+  'patent-project': 'Inventions in progress, from provisional application to grant.',
+  patent: 'Granted patents, by number, author and owner.',
+  carbon: 'Credits by origin, issuer, type, regulator and standard.',
+};
+---
+<Base title="IPS Market Sectors" tone="day" headerTone="night" description="Five market sectors for Intellectual Property Securities: Movie Project, Film, Patent Project, Patent and Carbon Credits.">
+  <PageHero lines={['Market', 'sectors']} image={img('photo/trade-floor')} crop="run" metal="silver" pos="50% 100%" lede="Intellectual Property Securities are neither shares, bonds, nor crypto tokens, but a new class of securities issued through an Initial Intellectual Property Rights Offering." />
+  <Subnav group="Markets" />
+  <section class="b"><div class="wrap"><div class="h"><MarketBoard heading="h2" /></div></div></section>
+  <section class="l"><div class="wrap"><ul>
+    {sectors.map((s) => { const T = s.href ? 'a' : 'div'; return <li data-reveal><T href={s.href}><b class="display t4">{s.name}</b><span>{text[s.id]}</span>{s.href ? <span class="link">How to read the board</span> : <span></span>}</T></li>; })}
+  </ul></div></section>
+  <NextUp label="Movie projects" href="/ips-markets/movie-project-market-sector/" />
+</Base>
+<style>
+  .b { background: linear-gradient(var(--paper), var(--day)); padding-block: calc(var(--u) * 6); } .h { height: min(720px, 86vh); min-height: 600px; }
+  .l { background: var(--day); padding-bottom: calc(var(--u) * 9); }
+  li > * { display: grid; gap: 10px 24px; padding: 26px 0; border-top: 1px solid var(--line); text-decoration: none; justify-items: start; }
+  li b { line-height: 1; }
+  @media (min-width: 900px) { li > * { grid-template-columns: 5fr 5fr 2fr; align-items: baseline; } li > * > :last-child { justify-self: end; } }
+</style>

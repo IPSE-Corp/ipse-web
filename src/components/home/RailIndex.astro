@@ -1,0 +1,17 @@
+<nav class="ri" aria-label="Chapters" data-rail><div class="line"><i data-railfill></i></div><ol data-raillist></ol></nav>
+<style is:global>
+  .ri { display: none; }
+  @media (min-width: 1280px) {
+    .ri { position: fixed; left: 24px; top: 50%; translate: 0 -50%; z-index: 60; display: block; color: var(--ink); transition: color 0.5s; }
+    .ri.night { color: #fff; }
+    .ri .line { position: absolute; left: 8.5px; top: 16px; bottom: 16px; width: 7px; border-inline: 2px solid color-mix(in srgb, currentColor 34%, transparent); }
+    .ri .line i { position: absolute; inset: 0 -2px; transform: scaleY(0); transform-origin: 50% 0; border-inline: 2px solid var(--gold); }
+    .ri ol { position: relative; }
+    .ri a { display: flex; align-items: center; height: 32px; width: 24px; text-decoration: none; white-space: nowrap; }
+    .ri a i { width: 14px; height: 14px; margin-left: 5px; flex: none; border-radius: 50%; background: radial-gradient(circle, var(--dot, transparent) 32%, currentColor 38%); box-shadow: 0 0 0 0 var(--gold); transition: background 0.3s, box-shadow 0.4s; opacity: 1; }
+    .ri a span { margin-left: 14px; font-size: var(--t-00); font-weight: 600; padding: 5px 12px; border-radius: 99px; opacity: 0; translate: -8px 0; transition: opacity 0.35s, translate 0.45s var(--ease); pointer-events: none; background: color-mix(in srgb, var(--day) 80%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--ink); }
+    .ri.night a span { background: rgb(14 28 38 / 0.6); color: #fff; }
+    .ri:hover a span, .ri a:focus-visible span { opacity: 1; translate: 0 0; pointer-events: auto; }
+    .ri a.done i { color: var(--gold); } .ri a.on i { color: var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 34%, transparent); }
+  }
+</style>

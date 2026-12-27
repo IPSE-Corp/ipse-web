@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import Subnav from './Subnav.astro';
+import NextUp from './NextUp.astro';
+import { Image } from 'astro:assets';
+import { group } from '../data/people';
+import { img } from '../data/images';
+const { g, title, lines, lede, crop, metal, next } = Astro.props;
+const list = group(g);
+---
+<Base title={title} tone="paper" headerTone="day" description={`${title} of Intellectual Property Securities Corporation: ${list.map((p) => p.name).join(', ')}.`}>
+  <PageHero lines={lines} lede={lede} crop={crop} metal={metal} compact />
+  <Subnav group="Company" />
+  <section class={`pg ${metal}`}><div class="wrap"><ul>
+    {list.map((p) => (
+      <li id={p.id} data-reveal>
+        <div class="ph"><Image src={img(`people/${p.id}`)} alt={`Portrait of ${p.name}`} widths={[400, 640]} sizes="(min-width: 900px) 33vw, 100vw" loading="lazy" /></div>
+        <h2 class="t3">{p.name}</h2><p class="r">{p.role}</p><p class="muted">{p.bio}</p>
+        <p class="ln">{p.page && <a class="link" href={p.page}>Full profile</a>}{p.linkedin && <a class="link" href={p.linkedin} target="_blank" rel="noopener">LinkedIn</a>}{p.facebook && <a class="link" href={p.facebook} target="_blank" rel="noopener">Facebook</a>}</p>
+      </li>
+    ))}
+  </ul></div></section>
+  <NextUp {...next} />
+</Base>
+<style>
+  .pg { background: var(--paper); padding-block: calc(var(--u) * 8) calc(var(--u) * 10); --m: var(--gold); } .silver { --m: var(--steel); }
+  ul { display: grid; gap: 64px var(--gap); }
+  li { scroll-margin-top: 110px; }
+  .ph { position: relative; aspect-ratio: 1; margin-bottom: 38px; }
+  .ph :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: 16px 16px 16px 0; position: relative; }
+  /* each portrait stands on a length of rail */
+  .ph::before { content: ''; position: absolute; left: 0; right: 26px; bottom: -19px; height: 12px; border-block: 4px solid var(--m); transform-origin: 0 50%; }
+  .ph::after { content: ''; position: absolute; right: 0; bottom: -27px; width: 28px; height: 28px; border-radius: 50%; border: 8px solid var(--m); transition: border-width 0.4s; }
+  li:hover .ph::after { border-width: 14px; }
+  h2 { font-weight: 560; } .r { font-weight: 600; margin-top: 4px; } .muted { margin-top: 12px; } .ln { display: flex; gap: 22px; margin-top: 14px; font-size: 0.97rem; }
+  @media (min-width: 640px) { ul { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { ul { grid-template-columns: repeat(3, 1fr); row-gap: 96px; } li:nth-child(3n + 2) { margin-top: 72px; } li:nth-child(3n) { margin-top: 144px; } }
+</style>

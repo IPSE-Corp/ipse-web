@@ -1,0 +1,25 @@
+---
+import Article from '../../layouts/Article.astro';
+import { getEntry, render } from 'astro:content';
+import { img } from '../../data/images';
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'ip-securities' }, props: { t: 'IP Securities', lines: ['IP', 'Securities'], im: 'photo/towers', crop: 'run', metal: 'silver', next: { label: 'Movie Securities', href: '/products/movie-securities/' } } },
+    { params: { slug: 'movie-securities' }, props: { t: 'Movie Securities', lines: ['Movie', 'Securities'], im: 'photo/clapper', crop: 'key', next: { label: 'Music Securities', href: '/products/music-securities/' } } },
+    { params: { slug: 'music-securities' }, props: { t: 'Music Securities', lines: ['Music', 'Securities'], im: 'photo/studio', crop: 'weave', next: { label: 'Services', href: '/services/' } } },
+  ];
+}
+const { t, lines, im, crop, metal, next } = Astro.props as any;
+const { slug } = Astro.params;
+const movie = await render((await getEntry('pages', 'movie'))!);
+const Movie = movie.Content;
+---
+<Article title={t} lines={lines} image={img(im)} crop={crop} metal={metal} group="Securitizor" current="/products/" next={next}>
+  {slug === 'ip-securities' && <>
+    <p>Direct IP security: by investing in IP rights, investors become legitimate to have a percent relative to the IP assets concerned. An investment on a patent for example, will grant a part of this patent, proportional to the value of the investment. The investor becomes the owner of a part of the patent.</p>
+    <p>IPSE will begin its activities by securitizing (financing) the top-end of Hollywood movies (bankable celebrities) and then will expand its financing activities to bankable technologically-related intellectual properties. Investors will directly own a part or all of the movie financed through IPSE Pass-Through Security. Revenue flows through according to percentage ownership from investors.</p>
+    <p>IPSE already has agreements with the top three movie producers and directors to start financing 23 movies up to 286 movies with a budget of $100 million each.</p>
+  </>}
+  {slug === 'movie-securities' && <Movie />}
+  {slug === 'music-securities' && <p>Investments on IP securities will also give to investors an entitlement of goodies linked to artistic, musical or cinematographic works in particular. These works can have a promotional aim or, due to the success of them, can generate derivative products, or goodies, intended to be sold to the public.</p>}
+</Article>

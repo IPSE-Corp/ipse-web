@@ -1,0 +1,51 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Subnav from '../components/Subnav.astro';
+import NextUp from '../components/NextUp.astro';
+interface Props { title: string; lines: string[]; description?: string; lede?: string; image?: ImageMetadata; crop?: any; metal?: any; group: string; current?: string; headings?: { depth: number; slug: string; text: string }[]; next?: { label: string; href: string; text?: string }; compact?: boolean; pos?: string }
+const { title, lines, description, lede, image, crop, metal, group, current, headings = [], next, compact, pos } = Astro.props;
+const hero = Astro.slots.has('hero') ? (await Astro.slots.render('hero')).trim() : '';
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const top = toc.length ? Math.min(...toc.map((h) => h.depth)) : 2;
+const items = toc.filter((h) => h.depth === top);
+---
+<Base title={title} description={description ?? lede} tone="paper" headerTone={image ? 'night' : 'day'}>
+  <PageHero lines={lines} lede={lede} image={image} crop={crop} metal={metal} compact={compact} pos={pos} extra={hero} />
+  <Subnav group={group} current={current} />
+  <div class="art">
+    <div class="grid">
+      {items.length > 1 && <aside><nav aria-label="On this page" data-toc>{items.map((h) => <a href={`#${h.slug}`}><span class="node"></span><span>{h.text.replace(/^\d+\.\s*/, '')}</span></a>)}</nav></aside>}
+      <div class:list={['prose', { wide: items.length <= 1 }]}><slot /></div>
+      {Astro.slots.has('aside') && <div class="side"><slot name="aside" /></div>}
+    </div>
+  </div>
+  <slot name="after" />
+  {next && <NextUp {...next} />}
+</Base>
+<style>
+  .art { background: var(--paper); padding-block: calc(var(--u) * 8) calc(var(--u) * 12); }
+  aside { margin-bottom: 40px; }
+  aside nav { display: grid; }
+  aside a { display: flex; gap: 14px; padding: 8px 0; text-decoration: none; color: var(--fg-2); font-size: 0.97rem; line-height: 1.35; position: relative; transition: color 0.3s; }
+  aside a .node { margin-top: 2px; color: #a3adb3; transition: color 0.3s, border-width 0.3s; background: var(--paper); z-index: 1; }
+  aside a:not(:last-child)::before { content: ''; position: absolute; left: 5px; width: 6px; top: 22px; bottom: -8px; border-inline: 1.75px solid #c0c8cc; }
+  aside a:hover, aside a:global(.on) { color: var(--ink); } aside a:global(.on) .node { color: var(--gold); border-width: 8px; }
+  .side { margin-top: 40px; }
+  @media (max-width: 899px) { aside { display: none; } }
+  @media (min-width: 900px) {
+    aside { grid-column: 1 / span 3; margin: 0; } aside nav { position: sticky; top: 110px; max-height: calc(100vh - 140px); overflow: auto; scrollbar-width: none; }
+    .prose { grid-column: 5 / span 7; max-width: 44rem; }
+    .prose.wide { grid-column: 1 / span 7; }
+    .side { grid-column: 9 / -1; grid-row: 1; margin: 0; }
+  }
+</style>
+<script>
+  const nav = document.querySelector('[data-toc]');
+  if (nav) {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a')];
+    const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))!);
+    const upd = () => { let on = 0; heads.forEach((h, i) => { if (h && h.getBoundingClientRect().top < innerHeight * 0.35) on = i; }); links.forEach((l, i) => l.classList.toggle('on', i === on)); };
+    addEventListener('scroll', upd, { passive: true }); upd();
+  }
+</script>

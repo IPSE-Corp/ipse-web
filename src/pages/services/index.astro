@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Subnav from '../../components/Subnav.astro';
+import NextUp from '../../components/NextUp.astro';
+import Services from '../../components/home/Services.astro';
+import { img } from '../../data/images';
+---
+<Base title="Services" tone="paper" headerTone="night" description="Movie, music and patent securitization.">
+  <PageHero lines={['Securitization', 'services']} image={img('photo/studio')} crop="run" metal="silver" lede="IPSE’s core business is the securitization and the management of IP assets: movies, music and patents." />
+  <Subnav group="Securitizor" />
+  <Services />
+  <NextUp label="Products" href="/products/" />
+</Base>

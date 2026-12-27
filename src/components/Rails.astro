@@ -1,0 +1,19 @@
+---
+/* Double track with node ends, drawn from logo geometry. One path is laid as a wide stroke
+   with a second stroke knocked out of its middle, so any route becomes two parallel rails. */
+interface Props { d: string; viewBox: string; tone?: 'gold' | 'silver'; class?: string; w?: number; nodes?: [number, number][] }
+const { d, viewBox, tone = 'gold', class: cls = '', w = 44, nodes = [] } = Astro.props;
+const id = 'r' + Math.abs([...d].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)).toString(36);
+---
+<svg class:list={['rails', tone, cls]} viewBox={viewBox} aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <mask id={id} maskUnits="userSpaceOnUse" x="-500" y="-500" width="6000" height="6000">
+    <path d={d} fill="none" stroke="#fff" stroke-width={w} />
+    <path d={d} fill="none" stroke="#000" stroke-width={w * 0.24} />
+    {nodes.map(([x, y]) => <><circle cx={x} cy={y} r={w * 1.02} fill="#000" /><circle cx={x} cy={y} r={w * 0.86} fill="#fff" /><circle cx={x} cy={y} r={w * 0.42} fill="#000" /></>)}
+  </mask>
+  <rect x="-500" y="-500" width="6000" height="6000" fill="currentColor" mask={`url(#${id})`} />
+</svg>
+<style>
+  .rails { overflow: visible; }
+  .gold { color: var(--gold); } .silver { color: var(--steel); }
+</style>

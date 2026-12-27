@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Subnav from '../components/Subnav.astro';
+import NextUp from '../components/NextUp.astro';
+const m = [
+  ['Securitization fee', '%', 'Usually a percentage of the asset value if the asset already exists, or a percentage of the realization budget if it is a future asset.', 'USD 1.26 Billion'],
+  ['Fundraising fee', '8%', 'On the amount raised to finance the existing or future asset.', 'USD 2.1508 Billion'],
+  ['Royalties percentage', '12%', 'Of the intellectual property assets’ royalties and residuals, if any.', 'USD 5.0103 Billion'],
+  ['Market sector transactions', '0.25%', 'Commission on all transactions in our IPS Market Sector.', '+USD 6 Billion'],
+];
+---
+<Base title="Financial Models" tone="paper" headerTone="day" description="IPSE’s business model and its four main revenue models.">
+  <PageHero lines={['Business', 'model']} compact crop="run" lede="A patented method and toolset that allows IP assets to be directly securitized, listed and traded on traditional securities markets through an Initial Intellectual Property Rights Offering (IIPRO)." />
+  <Subnav group="Investors" />
+  <section class="a"><div class="grid">
+    <div class="prose">
+      <p>Intellectual Property Securities Corporation (IPSE) specializes in the securitization of Intellectual Property (IP) assets. In addition, IPSE also directly securitizes, lists, and trades Real-World Assets such as Real Estate and Carbon Credits on traditional securities markets through new market sectors.</p>
+      <p>Through Intellectual Property Rights Offerings (IPRO), IPSE enables IP holders to raise capital by offering direct securities tied to their assets, such as films, patents, and other creative works. This approach eliminates the need for third-party intermediaries, providing investors a straightforward way to invest in intellectual property.</p>
+      <p>IPSE’s business model includes offering various products and services, such as IP Securities, Movie Securities, Music Securities, and Merchandising.</p>
+      <p>Led by Marc Deschenaux, an international financier and patent holder for Intellectual Property Direct Securitization, IPSE is pioneering this concept intending to redefine how IP assets are valued and traded.</p>
+    </div>
+  </div></section>
+  <section class="r" data-tone="night" data-tone-section><div class="wrap">
+    <h2 class="t4">Four revenue models</h2>
+    <ol>{m.map(([t, n, p, v]) => <li data-reveal><b class="display">{n === '%' ? 'Fee' : n}</b><h3 class="t2">{t}</h3><p>{p}</p><span class="amt data">{v}</span></li>)}</ol>
+    <p class="small muted">Please note that the amounts arising from these Revenue Models are based on the current agreements that IPSE contracted and do not take into consideration new contracts IPSE is acquiring every month. A carbon credit, for example, does not generate any royalties. <a href="/disclaimer/">Disclaimer</a></p>
+  </div></section>
+  <NextUp label="IPO" href="/ipo/" />
+</Base>
+<style>
+  .a { background: var(--paper); padding-block: calc(var(--u) * 8); }
+  .r { background: var(--ink); color: var(--fg); padding-block: calc(var(--u) * 9); }
+  ol { margin: 40px 0 32px; } li { display: grid; gap: 8px 24px; padding: 28px 0; border-top: 1px solid var(--line); }
+  li b { font-size: var(--t-6); color: var(--gold-lit); line-height: 0.95; } li p { color: var(--fg-2); max-width: 28rem; } .amt { font-size: var(--t-2); font-weight: 600; }
+  @media (min-width: 900px) { .a .prose { grid-column: 5 / span 7; } li { grid-template-columns: 3fr 3fr 4fr 2.4fr; align-items: baseline; } .amt { text-align: right; } }
+</style>

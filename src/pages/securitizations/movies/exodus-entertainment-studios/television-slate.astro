@@ -1,0 +1,6 @@
+---
+import S from '../../../../components/SlatePage.astro';
+import { series } from '../../../../data/slates';
+import { img } from '../../../../data/images';
+---
+<S list={series} title="Exodus Television Slate" lines={['Television', 'slate']} unit="" lede={`Exodus Entertainment Studios. ${series.length} titles, scripted and unscripted.`} image={img('photo/projector')} next={{ label: 'Market sectors', href: '/ips-markets-sectors/' }} />

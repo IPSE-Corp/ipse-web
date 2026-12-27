@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Subnav from '../components/Subnav.astro';
+import NextUp from '../components/NextUp.astro';
+import press from '../data/press.json';
+const lead = press.filter((p) => !p.title.includes('First-of-Its-Kind'));
+const wire = press.filter((p) => p.title.includes('First-of-Its-Kind'));
+---
+<Base title="Press" tone="paper" headerTone="day" description="Press coverage of IPSE.">
+  <PageHero lines={['Press']} compact crop="weave" metal="silver" />
+  <Subnav group="Insights" />
+  <section class="p"><div class="wrap">
+    <ul class="a">{lead.map((p) => <li data-reveal><a href={p.url} target="_blank" rel="noopener"><b class="display t4">{p.source}</b><span class="t1">{p.title}</span><time class="small muted">{p.date}</time></a></li>)}</ul>
+    <h2 class="t3">Intellectual Property Securities Corporation (IPSE) Unveils First-of-Its-Kind IP Securities, Opening New Funding Pathways for Creators</h2>
+    <p class="muted">Published on November 29, 2024 by {wire.length} outlets, including:</p>
+    <ul class="w">{wire.map((p) => <li><a href={p.url} target="_blank" rel="noopener">{p.source}</a></li>)}</ul>
+  </div></section>
+  <NextUp label="Articles" href="/articles/" />
+</Base>
+<style>
+  .p { background: var(--paper); padding-block: calc(var(--u) * 7) calc(var(--u) * 11); }
+  .a a { display: grid; gap: 8px 24px; padding: 28px 0; border-top: 1px solid var(--line); text-decoration: none; transition: padding 0.5s var(--ease); } .a a:hover b { color: var(--accent); }
+  h2 { max-width: 26em; margin: calc(var(--u) * 7) 0 12px; font-weight: 540; }
+  .w { margin-top: 28px; columns: 2; column-gap: var(--gap); } .w a { display: block; padding: 11px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 540; break-inside: avoid; } .w a:hover { color: var(--accent); }
+  @media (min-width: 900px) { .a a { grid-template-columns: 4fr 6fr 2fr; align-items: baseline; } .a a:hover { padding-left: 14px; } .a time { text-align: right; } .w { columns: 4; } }
+</style>

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Subnav from '../components/Subnav.astro';
+import NextUp from '../components/NextUp.astro';
+import reasons from '../data/faq-reasons.json';
+---
+<Base title="Frequently Asked Questions" tone="paper" headerTone="day" description="Shares outstanding, incorporation, and management’s projections.">
+  <PageHero lines={['Frequently', 'asked questions']} compact crop="head" />
+  <Subnav group="Insights" />
+  <section class="q"><div class="wrap">
+    <details open><summary><h2 class="t3">How many shares are outstanding in IPSE?</h2><span class="node"></span></summary><div class="prose"><p>100 million including Treasury shares are authorized and 80 million of them are outstanding. There will be no dilution until the IPO.</p></div></details>
+    <details><summary><h2 class="t3">When and where was IPSE incorporated?</h2><span class="node"></span></summary><div class="prose"><p>IPSE was first incorporated on December 22nd, 2014 in the state of Delaware, United States.</p></div></details>
+    <details><summary><h2 class="t3">Why does IPSE management project a minimum 10× return at IPO?</h2><span class="node"></span></summary><div class="prose">
+      <p class="small muted">These are management’s projections and opinions, not a promise of results. <a href="/disclaimer/">Read the disclaimer</a>.</p>
+      <ol>{reasons.map((r) => <li><p><strong>{r.t}</strong></p>{r.p.map((x) => <p set:html={x} />)}</li>)}</ol>
+    </div></details>
+  </div></section>
+  <NextUp label="Contact" href="/contact/" />
+</Base>
+<style>
+  .q { background: var(--paper); padding-block: calc(var(--u) * 6) calc(var(--u) * 11); }
+  details { border-bottom: 1px solid var(--line); } summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; align-items: center; padding: 28px 0; } summary::-webkit-details-marker { display: none; } h2 { font-weight: 540; }
+  .node { width: 28px; height: 28px; border-width: 8px; color: #a3adb3; transition: border-width 0.35s, color 0.35s; } details[open] .node { color: var(--gold); border-width: 14px; } summary:hover h2 { color: var(--accent); }
+  .prose { padding: 0 0 40px; max-width: 46rem; }
+</style>

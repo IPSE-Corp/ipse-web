@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import projector from '../../assets/photo/projector.jpg';
+import { films, series } from '../../data/slates';
+const imgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/slate/*.jpg', { eager: true });
+const pic = (id: string) => imgs[`../../assets/slate/${id}.jpg`].default;
+const pick = ['crypto-kings-film', 'the-black-cowboys-tv', 'love-in-vain-film', 'when-we-pray-film', 'payline-film', 'on-my-fathers-side-film', 'thats-amore-film', 'bass-reeves-tv', 'turnbuckle-film'];
+const all = [...films, ...series];
+const show = pick.map((id) => all.find((x) => x.id === id)!);
+---
+<section class="sl" data-tone="night" data-tone-section data-slate data-chapter="Securitizations">
+  <div class="pin">
+    <div class="beam" aria-hidden="true"><Image src={projector} alt="" widths={[1000, 1800, 2600]} sizes="100vw" data-beam /></div>
+    <div class="row" data-row>
+      <div class="lead">
+        <h2 class="display t7"><span class="step">The Exodus</span><span class="step">slates</span></h2>
+        <p class="t1">Exodus Entertainment Studios. {films.length} films and {series.length} television titles, under the Exodus Film and TV Slates Securitization Agreement signed on December 11th, 2023.</p>
+      </div>
+      <ul>
+        {show.map((t) => (
+          <li><a href={`/securitizations/movies/exodus-entertainment-studios/${t.id.endsWith('-tv') ? 'television' : 'film'}-slate/#${t.id}`}>
+            <Image src={pic(t.id)} alt={`${t.title} title art`} height={560} loading="lazy" />
+            <span><b>{t.title}</b><small>{t.genre}</small></span>
+          </a></li>
+        ))}
+      </ul>
+      <div class="end">
+        <a class="btn gold-fill" href="/securitizations/movies/exodus-entertainment-studios/film-slate/">Film slate</a>
+        <a class="btn gold-fill" href="/securitizations/movies/exodus-entertainment-studios/television-slate/">Television slate</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .sl { position: relative; background: #06090b; color: #f4f3ee; }
+  .beam { position: absolute; inset: 0; } .beam :global(img) { transform-origin: 30% 50%; will-change: transform, opacity; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; opacity: 0.85; }
+  .pin { position: relative; overflow: hidden; }
+  .beam::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(6 9 11 / 0.86) 20%, rgb(6 9 11 / 0.2) 70%); }
+  .row { position: relative; padding-block: calc(var(--u) * 14) calc(var(--u) * 10); }
+  .lead, .end { padding-inline: var(--margin); }
+  .lead p { margin-top: 24px; max-width: 26rem; }
+  .row ul { display: flex; gap: 14px; overflow-x: auto; padding: 48px var(--margin) 24px; scroll-snap-type: x proximity; scroll-padding-inline: var(--margin); scrollbar-width: none; }
+  li { flex: none; scroll-snap-align: start; }
+  li a { text-decoration: none; display: block; }
+  li :global(img) { height: 240px; width: auto; max-width: none; border-radius: 6px; }
+  li span { display: flex; justify-content: space-between; gap: 20px; padding-top: 12px; } li small { color: #b9b7ae; font-size: var(--t-00); padding-top: 3px; }
+  .end { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .sl { height: 480vh; }
+    .beam::after { display: none; }
+    .pin { position: sticky; top: 0; height: 100vh; }
+    .row { display: flex; align-items: center; height: 100%; padding: 0; width: max-content; will-change: transform; }
+    .lead { width: 70vw; align-self: end; padding-bottom: 10vh; padding-left: calc(max(var(--margin), (100vw - var(--max)) / 2 + var(--margin))); }
+    .row ul { overflow: visible; padding: 0; gap: 36px; align-items: center; }
+    li:nth-child(even) { translate: 0 7vh; } li:nth-child(odd) { translate: 0 -5vh; }
+    li :global(img) { height: 46vh; box-shadow: 0 30px 80px rgb(0 0 0 / 0.7); transition: transform 0.8s var(--ease); }
+    li a:hover :global(img) { transform: scale(1.03); }
+    .end { flex-direction: column; padding-inline: 8vw; margin: 0; }
+  }
+</style>

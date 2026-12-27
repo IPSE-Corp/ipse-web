@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import { news } from '../../data/news';
+import press from '../../data/press.json';
+const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+const imgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/news/*.jpg', { eager: true });
+const top = news.slice(0, 5);
+---
+<section class="section nw" data-tone="paper" data-tone-section data-chapter="News">
+  <div class="grid">
+    <h2 class="display t6 h" data-reveal>News</h2>
+    <ul class="l">
+      {top.map((n) => <li data-reveal><a href={`/news/#${n.image}`}><time datetime={n.date} class="small muted">{fmt(n.date)}</time><b class="t1">{n.title}</b><span class="small muted">{n.tag}</span></a></li>)}
+    </ul>
+    <div class="side" data-reveal>
+      <p class="fig display t6">479</p>
+      <p>full-page placements followed the press release of November 29, 2024.</p>
+      <a class="link" href="/news/ipse-press-release-distribution-report/">Distribution report</a>
+      <ul class="pr">{press.slice(0, 5).map((p) => <li><a href={p.url} target="_blank" rel="noopener">{p.source}</a></li>)}</ul>
+      <a class="link" href="/press/">All press</a>
+    </div>
+    <p class="all"><a class="link" href="/news/">All news</a></p>
+  </div>
+</section>
+<style>
+  .grid { row-gap: 40px; }
+  .l li a { display: grid; gap: 8px; padding: 20px 0; border-top: 1px solid var(--line); text-decoration: none; transition: padding 0.5s var(--ease); }
+  .l b { font-weight: 540; line-height: 1.3; }
+  .l a:hover b { color: var(--accent); }
+  .side { display: grid; gap: 14px; justify-items: start; align-content: start; }
+  .fig { color: var(--gold); }
+  .pr { margin-top: 24px; width: 100%; } .pr a { display: block; text-decoration: none; padding: 10px 0; border-top: 1px solid var(--line); font-weight: 540; } .pr a:hover { color: var(--accent); }
+  @media (min-width: 900px) {
+    .l { grid-column: 1 / span 8; } .side { grid-column: 10 / -1; }
+    .l li a { grid-template-columns: 10.5em 1fr 6.5em; gap: 24px; align-items: baseline; } .l li a:hover { padding-left: 12px; } .l li span { text-align: right; }
+  }
+</style>

@@ -1,0 +1,10 @@
+---
+import Article from '../layouts/Article.astro';
+import { getEntry, render } from 'astro:content';
+import { img } from '../data/images';
+const e = (await getEntry('pages', 'intellectual-property-securities-explained'))!;
+const { Content, headings } = await render(e);
+---
+<Article title={e.data.title} lines={['Intellectual', 'Property Securities', 'explained']} lede={e.data.lede} image={img('photo/score')} crop="weave" group="Securitizor" headings={headings} next={{ label: 'IP securities types', href: '/ip-securities-types/' }}>
+  <Content />
+</Article>

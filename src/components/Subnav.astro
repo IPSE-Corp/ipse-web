@@ -1,0 +1,22 @@
+---
+import { nav, pagePath } from '../data/site';
+interface Props { group: string; current?: string }
+const { group, current = pagePath(Astro.url) } = Astro.props;
+const g = nav.find((x) => x.label === group)!;
+const links = g.links.filter((l) => !l.external);
+---
+<nav class="sn" data-tone="paper" aria-label={`${g.label} pages`}>
+  <ul class="wrap">
+    {links.map((l) => <li><a href={l.href} aria-current={l.href === current ? 'page' : undefined}><span class="node"></span>{l.label}</a></li>)}
+  </ul>
+</nav>
+<style>
+  .sn { background: var(--paper); border-bottom: 1px solid var(--line); }
+  ul { display: flex; overflow-x: auto; scrollbar-width: none; }
+  li { flex: none; position: relative; }
+  li:not(:last-child)::after { content: ''; position: absolute; left: 14px; right: 2px; bottom: 13.5px; height: 6px; border-block: 1.75px solid #aab3b9; }
+  a { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; padding: 18px 34px 9px 0; text-decoration: none; color: var(--fg-2); font-size: 0.97rem; font-weight: 520; white-space: nowrap; }
+  .node { color: #8e999f; background: var(--paper); position: relative; z-index: 1; transition: border-width 0.3s, color 0.3s; }
+  a:hover, a[aria-current] { color: var(--ink); } a[aria-current] { font-weight: 660; }
+  a:hover .node { color: var(--gold); } a[aria-current] .node { color: var(--gold); border-width: 8px; }
+</style>

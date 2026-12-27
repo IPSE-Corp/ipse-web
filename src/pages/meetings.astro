@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Subnav from '../components/Subnav.astro';
+import NextUp from '../components/NextUp.astro';
+import { shareholderMeetings, boardMeetings } from '../data/meetings';
+const f = (d: string) => { const x = new Date(d + 'T12:00:00Z'); return { day: x.getUTCDate(), m: x.toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' }), y: d.slice(0, 4), w: x.toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' }) }; };
+const cols = [['Shareholders meetings', shareholderMeetings], ['Board of Directors meetings', boardMeetings.map((d) => [d, 'Quarter BoD Meeting'])]] as [string, [string, string][]][];
+---
+<Base title="Meetings" tone="paper" headerTone="day" description="IPSE Corp. meeting dates, 2025 to 2029.">
+  <PageHero lines={['Meetings']} compact crop="nodes" lede="10.00am PST, 1.00pm EST, 7.00pm CET. In person at a location to be determined or via videoconference." />
+  <Subnav group="Investors" />
+  <section class="n" data-tone="night" data-tone-section hidden data-next><div class="grid"><p class="t2">Next shareholders meeting</p><p class="display t7" data-nd></p><p class="t1" data-nt></p></div></section>
+  <section class="s"><div class="grid">
+    <p class="t1 intro">The agenda and documents will be made available at least 20 days before the General Meeting.</p>
+    {cols.map(([t, l]) => <div class="c"><h2 class="t3">{t}</h2><ul class="data">{l.map(([d, k]) => { const x = f(d); return <li data-date={d} data-kind={k}><time datetime={d}><b>{x.day}</b> {x.m} {x.y}</time><span class="muted">{k}</span></li>; })}</ul></div>)}
+  </div></section>
+  <NextUp label="Shareholders" href="/shareholders/" metal="silver" />
+</Base>
+<style>
+  .n { background: var(--ink); color: var(--fg); padding-block: calc(var(--u) * 6); } .n .grid { row-gap: 12px; } .n .display { color: var(--gold-lit); }
+  .s { background: var(--paper); padding-block: calc(var(--u) * 7) calc(var(--u) * 11); } .intro { max-width: 34rem; margin-bottom: 48px; }
+  .c { margin-bottom: 48px; } .c h2 { padding-bottom: 14px; border-bottom: 7px double var(--gold); } .c:last-child h2 { border-color: var(--steel); }
+  li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 1.15rem; } li b { display: inline-block; min-width: 1.6em; font-weight: 680; }
+  @media (min-width: 900px) { .c { grid-column: span 6; } .n .grid > * { grid-column: 1 / -1; } }
+</style>
+<script>
+  const today = new Date().toISOString().slice(0, 10);
+  document.querySelectorAll<HTMLElement>('[data-date]').forEach((l) => (l.hidden = l.dataset.date! < today));
+  const n = document.querySelector<HTMLElement>('.c [data-date]:not([hidden])');
+  if (n) { const d = new Date(n.dataset.date + 'T12:00:00Z'); document.querySelector('[data-nd]')!.textContent = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); document.querySelector('[data-nt]')!.textContent = `${n.dataset.kind}, ${d.toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' })}`; document.querySelector<HTMLElement>('[data-next]')!.hidden = false; }
+</script>
+<style is:global>li[hidden] { display: none !important; }</style>

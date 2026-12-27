@@ -1,0 +1,12 @@
+---
+/* The logo paths live once per page in LogoDefs; every instance references them.
+   Colour each instance with --logo-g (gold parts) and --logo-s (silver parts). */
+interface Props { variant?: 'full' | 'mark' | 'head'; class?: string; title?: string }
+const { variant = 'mark', class: cls = '', title } = Astro.props;
+const vb = { full: '0 0 3096 897', mark: '0 0 3109 742', head: '0 0 534 656' }[variant];
+---
+<svg class:list={['logo', cls]} viewBox={vb} role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title}>
+  <use href="#lg-head" />
+  {variant !== 'head' && <><use href="#lg-ip" /><use href="#lg-se" /></>}
+  {variant === 'full' && <use href="#lg-tag" />}
+</svg>

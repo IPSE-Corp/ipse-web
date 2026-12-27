@@ -1,0 +1,31 @@
+---
+import { getImage } from 'astro:assets';
+import circuit from '../../assets/photo/circuit.jpg';
+import { patents } from '../../data/patents';
+const bg = (await getImage({ src: circuit, width: 1800, format: 'webp', quality: 70 })).src;
+---
+<section class="section pt" data-tone="day" data-tone-section data-chapter="Patents">
+  <div class="wrap">
+    <h2 class="t3" data-reveal>System and Method for Transactions Relating to Intellectual Property Securities</h2>
+    <p class="num display" style={`--bg:url(${bg})`} data-num><span class="data-n">12,548,078</span></p>
+    <div class="cols">
+      <p class="t1" data-reveal>United States Patent No. US 12,548,078 B2, inventor Marc R. Deschenaux. IPSE is also licensed on the Universal Securities Wrapper, and has three applications on file.</p>
+      <ul>
+        {patents.slice(1).map((p) => <li data-reveal><a href={`/patents/#${p.id}`}><span class="node g"></span><b>{p.short ?? p.title}</b><span class="data">{p.number}</span><span class="small muted">{p.status}</span></a></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+<style>
+  .pt { background: var(--paper); overflow: clip; }
+  h2 { max-width: 17em; }
+  .num { font-size: 19vw; line-height: 0.95; letter-spacing: -0.065em; margin: 28px -0.04em 40px; white-space: nowrap; font-weight: 640; }
+  .data-n { background: linear-gradient(100deg, rgb(202 154 50 / 0.94), rgb(202 154 50 / 0.7) 55%, rgb(128 130 133 / 0.86)), var(--bg) 50% 50% / cover; -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.08em; }
+  .cols { display: grid; gap: 40px; }
+  .cols > p { max-width: 30rem; }
+  li a { display: grid; grid-template-columns: 16px 1fr auto; gap: 4px 16px; align-items: center; text-decoration: none; padding: 16px 0; border-top: 1px solid var(--line); }
+  li:last-child a { border-bottom: 1px solid var(--line); }
+  li .small { grid-column: 2; }
+  li a:hover b { color: var(--accent); } li .node { transition: border-width 0.3s; } li a:hover .node { border-width: 8px; }
+  @media (min-width: 900px) { .num { font-size: min(18.5vw, 322px); margin-block: 40px 64px; } .cols { grid-template-columns: 1fr 1fr; gap: var(--gap); } li a { grid-template-columns: 16px 1fr 8em 5em; } li .small { grid-column: auto; text-align: right; } }
+</style>

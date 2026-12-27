@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../data/images';
+interface Props { id: string; title: string; note?: string; big?: boolean }
+const { id, title, note, big } = Astro.props;
+---
+<button type="button" class:list={['vc', { big }]} data-video={id} data-title={title}>
+  <span class="th"><Image src={img(`video/${id}`)} alt="" widths={[480, 900, 1280]} sizes={big ? '(min-width: 900px) 66vw, 100vw' : '(min-width: 900px) 33vw, 100vw'} loading="lazy" /><span class="play"></span></span>
+  <b>{title}</b>{note && <small class="muted">{note}</small>}
+</button>
+<style>
+  .vc { display: grid; gap: 4px; text-align: left; width: 100%; }
+  .th { position: relative; display: block; overflow: hidden; border-radius: 14px; aspect-ratio: 16 / 9; background: var(--ink); margin-bottom: 10px; }
+  .th :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale 1.1s var(--ease), opacity 0.4s; opacity: 0.88; }
+  .play { position: absolute; left: 18px; bottom: 18px; width: 52px; height: 52px; border-radius: 50%; border: 15px solid var(--gold-lit); background: var(--ink); transition: border-width 0.45s var(--ease); }
+  .vc:hover .play { border-width: 6px; } .vc:hover .th :global(img) { scale: 1.04; opacity: 1; }
+  b { font-weight: 600; line-height: 1.3; } .big b { font-size: var(--t-2); }
+</style>
+<script>import '../scripts/video';</script>

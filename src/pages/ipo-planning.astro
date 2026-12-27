@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Subnav from '../components/Subnav.astro';
+import NextUp from '../components/NextUp.astro';
+const phases = ['Planning', 'Private offering preparation', 'Public offering preparation', 'Listing'];
+---
+<Base title="IPO Planning" tone="paper" headerTone="day" description="Twelve months from planning to listing.">
+  <PageHero lines={['Twelve months', 'to listing']} compact crop="run" lede="Planning, private offering preparation, public offering preparation and listing." />
+  <Subnav group="Investors" current="/ipo/" />
+  <section class="s"><div class="wrap">
+    <ol class="ph">{phases.map((p) => <li data-reveal><span class="node"></span><h2 class="t2">{p}</h2></li>)}</ol>
+    <div class="mo data" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span>M{i + 1}</span>)}</div>
+    <div class="first" data-reveal><b class="t3">The first month</b><p class="t1">The first month discussions are around the business model and objectives, at the end of which we elaborate an action plan.</p></div>
+  </div></section>
+  <NextUp label="Documentation" href="/documentation/" />
+</Base>
+<style>
+  .s { background: var(--paper); padding-block: calc(var(--u) * 9) calc(var(--u) * 11); }
+  .ph { display: grid; gap: 34px; } .ph li { position: relative; padding-left: 52px; } .ph .node { position: absolute; left: 0; top: 2px; width: 28px; height: 28px; border-width: 8px; color: var(--gold); z-index: 1; background: var(--paper); } .ph li:last-child .node, .ph li:nth-child(3) .node { color: var(--steel); }
+  .ph li:not(:last-child)::before { content: ''; position: absolute; left: 7px; width: 14px; top: 28px; bottom: -36px; border-inline: 4.5px solid var(--gold); } .ph li:nth-child(3)::before { border-color: var(--steel) !important; }
+  .mo { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 44px; color: var(--fg-2); font-weight: 600; } .mo span { padding-top: 10px; border-top: 2px solid var(--line); } .mo span:first-child { color: var(--accent); border-color: var(--gold); }
+  .first { margin-top: 56px; display: grid; gap: 14px; } .first p { max-width: 36rem; color: var(--fg-2); }
+  @media (min-width: 900px) { .ph { grid-template-columns: repeat(4, 1fr); gap: 0; } .ph li { padding: 48px 24px 0 0; } .ph li:not(:last-child)::before { left: 27px; right: 0; width: auto; top: 9px; bottom: auto; height: 14px; border-inline: 0; border-block: 4.5px solid var(--gold); } .mo { grid-template-columns: repeat(12, 1fr); } .first { grid-template-columns: 3fr 9fr; } }
+</style>

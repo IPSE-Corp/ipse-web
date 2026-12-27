@@ -1,0 +1,9 @@
+---
+import Article from '../layouts/Article.astro';
+import { getEntry, render } from 'astro:content';
+const e = (await getEntry('pages', 'privacy-policy'))!;
+const { Content, headings } = await render(e);
+---
+<Article title="Privacy Policy" lines={['Privacy', 'policy']} compact crop="run" metal="silver" group="Company" headings={headings}>
+  <Content />
+</Article>
