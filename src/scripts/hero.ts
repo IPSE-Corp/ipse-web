@@ -18,7 +18,8 @@ export function hero() {
     const left = wide ? w * 0.005 : (w - 533 * headScale) / 2, top = wide ? h * 0.055 : 88;
     const railScale = wide ? Math.min((h * 0.78) / 740, w / 1300) : (h * 0.56) / 740;
     const markScale = wide ? Math.min((w * 0.86) / 3109, (h * 0.52) / 740) : (w * 0.9) / 3109;
-    const at = (scale: number, px: number, py: number, lx: number, ly: number) => ({ scale, x: lx - (px - w / 2) / scale, y: ly - (py - full / 2) / scale });
+    /* the rails always grow to just past the right edge of the view, so no cut end is ever left standing */
+    const at = (scale: number, px: number, py: number, lx: number, ly: number) => ({ scale, x: lx - (px - w / 2) / scale, y: ly - (py - full / 2) / scale, reveal: lx + (w - px) / scale + 260 });
     return {
       head: at(headScale, left, top, 0, 0),
       ip: at(railScale, w * (wide ? 0.53 : 0.5), h * (wide ? 0.055 : 0.1), 1080, 0),
@@ -42,8 +43,8 @@ export function hero() {
     const move = (to: object, t: number) => tl!.to(s, { ...to, duration: 1, ease: 'sine.inOut' }, t);
     tl.to(s, { panX: 0.09, duration: 3 }, 0);
     tl.to(first, { autoAlpha: 0, x: -innerWidth * 0.12, duration: 0.42, ease: 'power1.in' }, 0);
-    move({ ...f.ip, reveal: 1720, night: 0.35 }, 0); show(caps[0], 0.68); hide(caps[0], 1.06);
-    move({ ...f.s, reveal: 2560, night: 0.6 }, 1); show(caps[1], 1.68); hide(caps[1], 2.06);
+    move({ ...f.ip, night: 0.35 }, 0); show(caps[0], 0.68); hide(caps[0], 1.06);
+    move({ ...f.s, night: 0.6 }, 1); show(caps[1], 1.68); hide(caps[1], 2.06);
     move({ ...f.mark, reveal: 3400, night: 0.72, zoom: 1 }, 2); show(caps[2], 2.68);
     off = scene(tl.scrollTrigger!, [0, 1 / 3, 2 / 3, 1]);
   };

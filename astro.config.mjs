@@ -3,7 +3,7 @@ import { redirects } from './src/data/redirects.mjs';
 import { basePath } from './scripts/base-path.mjs';
 
 // Set by the GitHub Pages workflow. Unset, the site builds for the root of ipsecorp.com.
-const origin = process.env.SITE_ORIGIN || 'https://ipsecorp.com';
+const origin = (process.env.SITE_ORIGIN || 'https://ipsecorp.com').replace(/^http:/, 'https:');
 const base = (process.env.BASE_PATH || '').replace(/\/+$/, '');
 
 export default defineConfig({
