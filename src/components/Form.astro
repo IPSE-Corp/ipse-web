@@ -3,6 +3,7 @@ import { site } from '../data/site';
 interface Props { kind: 'contact' | 'invest' }
 const { kind } = Astro.props;
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const captcha = endpoint ? import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '' : '';
 ---
 <form class="fm" data-form data-endpoint={endpoint} data-mail={site.email} data-kind={kind} method="post" action={endpoint || `mailto:${site.email}`} novalidate>
   <div class="two">
@@ -14,8 +15,10 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
     <option value="general">A general question</option><option value="ip-owner">Bringing IP to the Securitizor</option><option value="subscription">Investor subscriptions</option><option value="invest">Investing in IPSE</option><option value="shareholder">Shareholder access</option><option value="press">Press</option>
   </select></label>}
   <label>Message<textarea name="message" rows={kind === 'invest' ? 4 : 6} required={kind === 'contact'}></textarea></label>
-  <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+  {kind === 'invest' && <input type="hidden" name="subject" value="Investing in IPSE" />}
+  <label class="hp" aria-hidden="true">Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off" /></label>
   {kind === 'invest' && <label class="ck"><input type="checkbox" name="interest" value="yes" checked /><span>I am interested in investing</span></label>}
+  {captcha && <div class="cap" data-captcha={captcha}></div>}
   <button class="btn" type="submit">{kind === 'invest' ? 'Express interest' : 'Send message'}</button>
   <p class="st" role="status" data-status></p>
 </form>
@@ -26,29 +29,55 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
   input:focus, textarea:focus, select:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
   .bad input, .bad textarea { border-color: #a5301c !important; } .bad::after { content: attr(data-err); color: #a5301c; font-size: var(--t-00); font-weight: 500; }
   .ck { display: flex; align-items: center; gap: 12px; } .ck input { width: 20px; height: 20px; accent-color: var(--gold-ink); }
-  .hp { position: absolute; left: -9999px; } .btn { justify-self: start; } .st:empty { display: none; }
+  .hp { position: absolute; left: -9999px; } .btn { justify-self: start; } .btn:disabled { opacity: 0.6; cursor: progress; } .st:empty { display: none; } .cap { min-height: 65px; max-width: 420px; }
   @media (min-width: 700px) { .two { grid-template-columns: 1fr 1fr; } }
 </style>
 <script>
+  /* Cloudflare Turnstile. Fetched only when a form comes near the screen; adds its own cf-turnstile-response field to the form. */
+  interface Turnstile { render(el: HTMLElement, o: object): string; getResponse(id: string): string | undefined; reset(id: string): void }
+  let loading: Promise<Turnstile> | undefined;
+  const turnstile = () => (loading ??= new Promise((ok, no) => {
+    const js = document.createElement('script'); js.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; js.async = true;
+    js.onload = () => ok((window as unknown as { turnstile: Turnstile }).turnstile); js.onerror = no; document.head.append(js);
+  }));
   document.querySelectorAll<HTMLFormElement>('[data-form]').forEach((f) => {
     const s = f.querySelector<HTMLSelectElement>('[data-subject]'); const q = new URLSearchParams(location.search).get('subject');
     if (s && q && [...s.options].some((o) => o.value === q)) s.value = q;
-    const st = f.querySelector<HTMLElement>('[data-status]')!;
-    f.querySelectorAll('input,textarea').forEach((i) => i.addEventListener('input', () => i.closest('label')!.classList.remove('bad')));
+    const st = f.querySelector<HTMLElement>('[data-status]')!, send = f.querySelector<HTMLButtonElement>('[type="submit"]')!;
+    f.querySelectorAll('label input, label textarea').forEach((i) => i.addEventListener('input', () => i.closest('label')!.classList.remove('bad')));
+    const cap = f.querySelector<HTMLElement>('[data-captcha]'); let check: { t: Turnstile; id: string } | null = null, blocked = false;
+    if (cap) {
+      const near = new IntersectionObserver((seen) => {
+        if (!seen.some((x) => x.isIntersecting)) return;
+        near.disconnect();
+        turnstile().then((t) => { check = { t, id: t.render(cap, { sitekey: cap.dataset.captcha, theme: 'light', size: 'flexible', 'error-callback': () => true, callback: () => { if (st.dataset.wait) { delete st.dataset.wait; st.textContent = ''; } } }) }; }).catch(() => { blocked = true; });
+      }, { rootMargin: '600px' });
+      near.observe(f);
+    }
     f.addEventListener('submit', async (e) => {
       e.preventDefault(); let first: HTMLElement | null = null;
-      f.querySelectorAll<HTMLInputElement>('input,textarea').forEach((i) => { const l = i.closest('label')!; const ok = i.checkValidity(); l.classList.toggle('bad', !ok); if (!ok) { l.dataset.err = i.type === 'email' && i.value ? 'Enter a complete email address, like name@company.com.' : 'Please fill this in.'; first ??= i; } });
+      f.querySelectorAll<HTMLInputElement>('label input, label textarea').forEach((i) => { const l = i.closest('label')!; const ok = i.checkValidity(); l.classList.toggle('bad', !ok); if (!ok) { l.dataset.err = i.type === 'email' && i.value ? 'Enter a complete email address, like name@company.com.' : 'Please fill this in.'; first ??= i; } });
       if (first) { (first as HTMLElement).focus(); return; }
-      const d = new FormData(f); if (d.get('website')) return;
-      if (f.dataset.endpoint) {
-        st.textContent = 'Sending…';
-        try { const r = await fetch(f.dataset.endpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } }); if (!r.ok) throw 0; f.reset(); st.textContent = 'Your message was sent. We will reply by email.'; }
-        catch { st.textContent = `The message could not be sent. Please write to ${f.dataset.mail}.`; }
+      if (send.disabled) return;
+      if (cap && !(check && check.t.getResponse(check.id))) {
+        st.dataset.wait = '1'; st.textContent = blocked ? `The security check could not load. Please write to ${f.dataset.mail}.` : 'Please complete the security check above, then send again.';
         return;
       }
-      const label = s ? s.selectedOptions[0].textContent : 'I am interested in investing';
-      const body = [...d.entries()].filter(([k, v]) => !['website', 'subject', 'interest'].includes(k) && v).map(([k, v]) => `${k.replace('_', ' ')}: ${v}`).join('\n');
-      location.href = `mailto:${f.dataset.mail}?subject=${encodeURIComponent(label!)}&body=${encodeURIComponent(body)}`;
+      const d = new FormData(f), label = s ? s.selectedOptions[0].textContent! : d.get('subject') as string;
+      if (f.dataset.endpoint) {
+        /* Formspree reads "subject" as the subject line and "email" as the reply address, and drops anything with _gotcha filled in */
+        d.set('subject', `IPSE website: ${label}`);
+        st.textContent = 'Sending…'; send.disabled = true;
+        try {
+          const r = await fetch(f.dataset.endpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } }), a = await r.json();
+          if (!r.ok || a.error || a.errors) throw a;
+          f.reset(); st.textContent = 'Your message was sent. We will reply by email.';
+        } catch (x) { console.warn('Form not sent', x); st.textContent = `The message could not be sent. Please write to ${f.dataset.mail}.`; }
+        check?.t.reset(check.id); send.disabled = false;
+        return;
+      }
+      const body = [...d.entries()].filter(([k, v]) => !['_gotcha', 'subject', 'interest'].includes(k) && v).map(([k, v]) => `${k.replace('_', ' ')}: ${v}`).join('\n');
+      location.href = `mailto:${f.dataset.mail}?subject=${encodeURIComponent(label)}&body=${encodeURIComponent(body)}`;
       st.textContent = 'Your email application is opening with the message ready to send.';
     });
   });
